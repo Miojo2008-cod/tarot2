@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grimório do Tarô</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-deep:#140a20;
+  --bg-panel:#1d1130;
+  --bg-panel2:#251639;
+  --purple:#5b3f85;
+  --purple-soft:#7a5aa8;
+  --lavender:#b9a3d9;
+  --lilac:#dcc9f2;
+  --cream:#f2e8d8;
+  --gold:#c9a24b;
+  --gold-light:#e8cd85;
+  --ink:#ece3f5;
+  --ink-dim:#a892c4;
+  --line:rgba(201,162,75,0.25);
+  --shadow-glow:0 0 40px rgba(201,162,75,0.15);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:radial-gradient(ellipse at top,#20132f 0%,var(--bg-deep) 55%,#0d0716 100%);
+  color:var(--ink);
+  font-family:'Cormorant Garamond',serif;
+  font-size:19px;
+  line-height:1.65;
+  min-height:100vh;
+  overflow-x:hidden;
+  position:relative;
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}
+}
+h1,h2,h3,h4,.eyebrow,nav,button,.card-title,.big-label{font-family:'Cinzel',serif;letter-spacing:.03em;}
+::selection{background:var(--purple-soft);color:#fff;}
+a{color:var(--gold-light);}
+
+/* ---------- Ambient background layers ---------- */
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.star{position:absolute;background:var(--gold-light);border-radius:50%;opacity:.6;animation:twinkle 4s ease-in-out infinite;}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(1);}50%{opacity:.9;transform:scale(1.4);}}
+.dust{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--lilac);opacity:.35;animation:float 18s linear infinite;}
+@keyframes float{0%{transform:translateY(0) translateX(0);}100%{transform:translateY(-110vh) translateX(30px);}}
+#vignette{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at center, transparent 40%, rgba(8,4,14,0.65) 100%);}
+
+/* ---------- Intro / cover ---------- */
+#intro{
+  position:fixed;inset:0;z-index:100;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at center, #241736 0%, #0d0716 100%);
+  transition:opacity 1.1s ease, visibility 1.1s ease;
+}
+#intro.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+.intro-box{
+  max-width:640px;width:90%;text-align:center;padding:60px 44px;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(37,22,57,.75),rgba(20,10,32,.85));
+  border-radius:4px;
+  box-shadow:var(--shadow-glow), inset 0 0 60px rgba(201,162,75,0.04);
+  position:relative;
+}
+.intro-box::before,.intro-box::after{
+  content:"";position:absolute;width:26px;height:26px;border:1px solid var(--gold);
+  opacity:.7;
+}
+.intro-box::before{top:14px;left:14px;border-right:none;border-bottom:none;}
+.intro-box::after{bottom:14px;right:14px;border-left:none;border-top:none;}
+.intro-flame{width:10px;height:26px;margin:0 auto 22px;position:relative;}
+.intro-flame span{
+  position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:9px;height:22px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+  background:radial-gradient(circle at 50% 30%, #fff6d8, var(--gold-light) 40%, #b5741f 90%);
+  filter:blur(.3px);
+  animation:flicker 2.4s ease-in-out infinite;
+  box-shadow:0 0 18px 4px rgba(232,205,133,0.55);
+}
+@keyframes flicker{
+  0%,100%{transform:translateX(-50%) scaleY(1) rotate(0deg);}
+  25%{transform:translateX(-50%) scaleY(1.08) rotate(-2deg);}
+  50%{transform:translateX(-52%) scaleY(0.94) rotate(1deg);}
+  75%{transform:translateX(-48%) scaleY(1.05) rotate(2deg);}
+}
+.intro-eyebrow{font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:.3em;margin-bottom:18px;}
+.intro-box h1{font-family:'Cinzel Decorative',serif;font-size:clamp(28px,5vw,42px);color:var(--lilac);margin-bottom:24px;font-weight:700;}
+.intro-msg{font-size:20px;color:var(--ink-dim);font-style:italic;line-height:1.85;margin-bottom:30px;}
+.intro-msg strong{color:var(--lilac);font-style:normal;}
+.intro-sign{font-size:16px;color:var(--gold-light);margin-bottom:34px;letter-spacing:.05em;}
+.btn-enter{
+  font-family:'Cinzel',serif;font-size:15px;letter-spacing:.15em;text-transform:uppercase;
+  background:transparent;color:var(--gold-light);border:1px solid var(--gold);
+  padding:15px 40px;cursor:pointer;border-radius:2px;transition:.35s;
+}
+.btn-enter:hover{background:var(--gold);color:#1a0f28;box-shadow:0 0 24px rgba(201,162,75,.5);}
+.btn-enter:focus-visible{outline:2px solid var(--lilac);outline-offset:3px;}
+
+/* ---------- Header / Nav ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(16,9,26,0.88);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{max-width:1180px;margin:0 auto;padding:16px 26px;display:flex;align-items:center;gap:20px;justify-content:space-between;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.brand-mark{width:26px;height:26px;position:relative;}
+.brand-mark svg{width:100%;height:100%;}
+.brand-name{font-size:19px;color:var(--lilac);letter-spacing:.12em;}
+nav{display:flex;gap:2px;flex-wrap:wrap;}
+nav button{
+  background:none;border:none;color:var(--ink-dim);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
+  padding:9px 12px;cursor:pointer;border-bottom:2px solid transparent;transition:.25s;
+}
+nav button:hover,nav button.active{color:var(--gold-light);border-bottom-color:var(--gold);}
+.header-tools{display:flex;gap:10px;align-items:center;}
+#searchInput{
+  background:var(--bg-panel);border:1px solid var(--line);color:var(--ink);
+  padding:8px 12px;border-radius:3px;font-family:'Cormorant Garamond',serif;font-size:15px;width:190px;
+}
+#searchInput:focus{outline:1px solid var(--gold);}
+.moon-widget{width:22px;height:22px;border-radius:50%;position:relative;cursor:help;flex-shrink:0;}
+
+/* ---------- Layout ---------- */
+main{position:relative;z-index:2;}
+section{max-width:1180px;margin:0 auto;padding:90px 26px;}
+.hero{padding:120px 26px 90px;text-align:center;}
+.eyebrow{color:var(--gold);font-size:13px;letter-spacing:.32em;text-transform:uppercase;margin-bottom:16px;}
+.hero h1{font-family:'Cinzel Decorative',serif;font-size:clamp(34px,6vw,58px);color:var(--lilac);line-height:1.15;margin-bottom:22px;}
+.hero p{max-width:640px;margin:0 auto;color:var(--ink-dim);font-size:20px;font-style:italic;}
+.section-head{margin-bottom:44px;text-align:left;border-left:2px solid var(--gold);padding-left:20px;}
+.section-head h2{font-size:clamp(26px,3.4vw,36px);color:var(--lilac);margin-bottom:8px;}
+.section-head p{color:var(--ink-dim);font-size:17px;max-width:680px;}
+.prose p{margin-bottom:16px;color:var(--ink);}
+.prose h4{color:var(--gold-light);margin:26px 0 10px;font-size:17px;letter-spacing:.05em;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:50px;}
+@media(max-width:760px){.two-col{grid-template-columns:1fr;}}
+
+/* card grids */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:10px;}
+.tcard{
+  background:linear-gradient(160deg,var(--bg-panel2),var(--bg-panel));
+  border:1px solid var(--line);border-radius:6px;padding:16px 14px;cursor:pointer;
+  transition:.3s;position:relative;text-align:center;min-height:150px;display:flex;flex-direction:column;justify-content:center;
+}
+.tcard:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 20px rgba(201,162,75,.15);}
+.tcard .num{font-family:'Cinzel',serif;color:var(--gold);font-size:12px;letter-spacing:.1em;margin-bottom:8px;}
+.tcard .nm{font-family:'Cinzel',serif;color:var(--lilac);font-size:15px;line-height:1.3;margin-bottom:6px;}
+.tcard .kw{color:var(--ink-dim);font-size:13px;font-style:italic;}
+.tcard .fav-star{position:absolute;top:8px;right:10px;font-size:14px;color:var(--ink-dim);opacity:.5;transition:.2s;}
+.tcard .fav-star.active{color:var(--gold-light);opacity:1;}
+.suit-block{margin-bottom:56px;}
+.suit-title{display:flex;align-items:center;gap:12px;margin-bottom:6px;}
+.suit-title h3{color:var(--gold-light);font-size:22px;}
+.suit-sub{color:var(--ink-dim);font-size:15px;margin-bottom:18px;}
+
+/* Modal */
+#modalOverlay{position:fixed;inset:0;background:rgba(8,4,14,.82);backdrop-filter:blur(4px);z-index:200;display:none;align-items:flex-start;justify-content:center;padding:60px 20px;overflow-y:auto;}
+#modalOverlay.open{display:flex;}
+.modal{max-width:760px;width:100%;background:linear-gradient(180deg,#241636,#170d24);border:1px solid var(--gold);border-radius:8px;padding:44px 40px 50px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.6);}
+.modal-close{position:absolute;top:16px;right:18px;background:none;border:1px solid var(--line);color:var(--ink-dim);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:16px;transition:.2s;}
+.modal-close:hover{color:var(--gold-light);border-color:var(--gold);}
+.modal-fav{position:absolute;top:16px;left:18px;background:none;border:1px solid var(--line);color:var(--ink-dim);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:16px;transition:.2s;}
+.modal-fav.active{color:var(--gold-light);border-color:var(--gold);}
+.modal .eyebrow2{color:var(--gold);font-size:13px;letter-spacing:.2em;text-transform:uppercase;}
+.modal h2{font-family:'Cinzel Decorative',serif;color:var(--lilac);font-size:32px;margin:8px 0 4px;}
+.modal .tags{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px;}
+.tag{border:1px solid var(--line);color:var(--lavender);font-size:12px;padding:4px 10px;border-radius:20px;letter-spacing:.05em;}
+.modal-section{margin-top:22px;}
+.modal-section h4{color:var(--gold-light);font-size:16px;letter-spacing:.06em;margin-bottom:8px;text-transform:uppercase;font-size:13px;}
+.modal-section p,.modal-section li{color:var(--ink);font-size:17px;}
+.modal-section ul{padding-left:18px;margin-top:6px;}
+.modal-section ul li{margin-bottom:5px;}
+.meaning-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;}
+.meaning-grid div{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:5px;padding:10px 14px;}
+.meaning-grid div b{color:var(--gold-light);display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;}
+@media(max-width:600px){.meaning-grid{grid-template-columns:1fr;}}
+
+/* Spreads */
+.spread-card{background:var(--bg-panel);border:1px solid var(--line);border-radius:6px;padding:24px 26px;margin-bottom:18px;}
+.spread-card h3{color:var(--gold-light);font-size:20px;margin-bottom:6px;}
+.spread-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-dim);margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em;}
+.spread-card p{color:var(--ink);}
+.spread-card ol{padding-left:20px;margin-top:10px;color:var(--ink);}
+
+/* Glossary */
+.gloss-item{border-bottom:1px solid var(--line);padding:16px 0;}
+.gloss-item b{color:var(--lilac);font-size:18px;}
+.gloss-item p{color:var(--ink-dim);margin-top:4px;}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:50px 26px;text-align:center;color:var(--ink-dim);font-size:14px;}
+footer .flame-mini{width:6px;height:14px;margin:0 auto 16px;position:relative;}
+footer .flame-mini span{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:6px;height:12px;border-radius:50%;background:var(--gold-light);animation:flicker 2.4s ease-in-out infinite;box-shadow:0 0 10px 2px rgba(232,205,133,.5);}
+
+/* Search results dropdown */
+#searchResults{position:absolute;top:44px;right:0;width:320px;max-height:420px;overflow-y:auto;background:var(--bg-panel2);border:1px solid var(--gold);border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.5);display:none;z-index:60;}
+#searchResults.open{display:block;}
+.sr-item{padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer;transition:.2s;}
+.sr-item:hover{background:rgba(201,162,75,.08);}
+.sr-item b{color:var(--gold-light);display:block;font-size:14px;}
+.sr-item span{color:var(--ink-dim);font-size:12.5px;}
+.search-wrap{position:relative;}
+.empty-fav{color:var(--ink-dim);font-style:italic;text-align:center;padding:40px 0;}
+
+.divider{width:60px;height:1px;background:var(--gold);margin:0 auto;opacity:.6;}
+.chip-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+.chip{border:1px solid var(--line);border-radius:20px;padding:6px 14px;font-size:13px;color:var(--lavender);}
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+<div id="vignette"></div>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="intro-box">
+    <div class="intro-flame"><span></span></div>
+    <div class="intro-eyebrow">Um presente, guardado entre estas páginas</div>
+    <h1>Feliz Aniversário</h1>
+    <p class="intro-msg">Este grimório foi escrito para <strong>você</strong>, cartas e capítulos reunidos pacientemente para caberem em um único lugar. Aqui estão os Arcanos, os naipes, os símbolos e os métodos de leitura, organizados com o cuidado de quem sabe o quanto o Tarô importa para você — para que você tenha, para sempre, sua própria fonte de estudo e consulta.</p>
+    <p class="intro-sign">Que este livro cresça com você a cada leitura. 🔮</p>
+    <button class="btn-enter" id="enterBtn">Entrar no Grimório</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="brand" data-nav="home">
+      <div class="brand-mark">
+        <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="#c9a24b" stroke-width="1"/><path d="M20 6 L23 17 L34 20 L23 23 L20 34 L17 23 L6 20 L17 17 Z" fill="#dcc9f2" opacity="0.85"/></svg>
+      </div>
+      <div class="brand-name">Grimório do Tarô</div>
+    </div>
+    <nav id="mainNav">
+      <button data-nav="home">Início</button>
+      <button data-nav="historia">História</button>
+      <button data-nav="estrutura">Estrutura</button>
+      <button data-nav="maiores">Arcanos Maiores</button>
+      <button data-nav="naipes">Naipes</button>
+      <button data-nav="cortes">Cortes</button>
+      <button data-nav="menores">Arcanos Menores</button>
+      <button data-nav="simbolismo">Simbolismo</button>
+      <button data-nav="tiragens">Tiragens</button>
+      <button data-nav="combinacoes">Combinações</button>
+      <button data-nav="glossario">Glossário</button>
+      <button data-nav="favoritos">Favoritos</button>
+    </nav>
+    <div class="header-tools">
+      <div class="search-wrap">
+        <input id="searchInput" placeholder="Buscar carta, termo…" autocomplete="off">
+        <div id="searchResults"></div>
+      </div>
+      <div class="moon-widget" id="moonWidget" title="A lua no grimório"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- HOME -->
+  <section id="sec-home" class="hero">
+    <div class="eyebrow">Uma enciclopédia pessoal do Tarô</div>
+    <h1>Abra o livro.<br>As cartas esperam por você.</h1>
+    <p>78 cartas, quatro naipes, vinte e dois arcanos e séculos de simbolismo — tudo reunido em um único grimório digital, organizado para estudo, consulta e aprofundamento contínuo.</p>
+    <div class="divider" style="margin-top:36px;"></div>
+    <div class="grid" style="max-width:760px;margin:50px auto 0;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));">
+      <div class="tcard" data-nav="historia"><div class="nm">História</div><div class="kw">origens e tradições</div></div>
+      <div class="tcard" data-nav="maiores"><div class="nm">Arcanos Maiores</div><div class="kw">22 cartas</div></div>
+      <div class="tcard" data-nav="menores"><div class="nm">Arcanos Menores</div><div class="kw">56 cartas</div></div>
+      <div class="tcard" data-nav="tiragens"><div class="nm">Tiragens</div><div class="kw">métodos de leitura</div></div>
+    </div>
+  </section>
+
+  <!-- HISTÓRIA -->
+  <section id="sec-historia">
+    <div class="section-head">
+      <h2>História do Tarô</h2>
+      <p>Da corte italiana do século XV às escolas esotéricas modernas — a longa transformação de um jogo de cartas em ferramenta de autoconhecimento.</p>
+    </div>
+    <div class="prose two-col">
+      <div>
+        <h4>Origem das cartas</h4>
+        <p>Os primeiros registros confiáveis do Tarô situam seu nascimento na Itália do século XV, como um jogo de cartas aristocrático chamado <em>tarocchi</em>, usado por famílias como os Visconti e os Sforza. Os baralhos mais antigos que sobrevivem, como o Visconti-Sforza, eram objetos de luxo pintados à mão, sem qualquer associação inicial com adivinhação.</p>
+        <h4>Fatos históricos x lendas</h4>
+        <p>Muitas lendas populares atribuem ao Tarô uma origem egípcia antiga, ligada ao Livro de Thoth, ou uma origem cigana milenar. Não há evidência histórica que sustente essas narrativas: elas surgiram séculos depois, no imaginário esotérico europeu. Isso não diminui o valor simbólico do Tarô — apenas separa o registro histórico da mitologia que se construiu ao seu redor.</p>
+        <h4>Do jogo à ferramenta espiritual</h4>
+        <p>A virada ocorreu no final do século XVIII, quando o estudioso francês Antoine Court de Gébelin propôs, sem provas, uma origem egípcia para o Tarô. Pouco depois, Jean-Baptiste Alliette (conhecido como Etteilla) criou o primeiro baralho pensado especificamente para adivinhação. A partir daí, o Tarô deixou progressivamente de ser apenas um jogo e passou a carregar camadas cada vez mais profundas de simbolismo esotérico.</p>
+      </div>
+      <div>
+        <h4>Os grandes sistemas</h4>
+        <p><b style="color:var(--gold-light)">Tarô de Marselha</b> — o sistema mais antigo ainda em uso corrente, de origem francesa, com arcanos menores não ilustrados narrativamente (apenas naipes e números repetidos), e traços simbólicos mais geométricos e populares.</p>
+        <p><b style="color:var(--gold-light)">Baralho Rider-Waite-Smith</b> — publicado em 1909, criado por Arthur Edward Waite e ilustrado por Pamela Colman Smith. Foi revolucionário por dar cenas narrativas completas também aos arcanos menores, tornando a leitura intuitiva mais acessível. É o sistema mais usado no mundo hoje e a base da maior parte deste grimório.</p>
+        <p><b style="color:var(--gold-light)">Tarô Thoth</b> — criado por Aleister Crowley com arte de Lady Frieda Harris, publicado em 1969. Denso em referências à Cabala, à Astrologia e ao Hermetismo, é considerado um sistema mais avançado e filosoficamente carregado.</p>
+        <h4>Influências esotéricas</h4>
+        <p>A partir do século XIX, ordens como a Golden Dawn sistematizaram correspondências entre o Tarô e a <b>Cabala</b> (as 22 letras hebraicas ligadas aos 22 Arcanos Maiores, mapeadas na Árvore da Vida), a <b>Astrologia</b> (planetas e signos atribuídos a cada carta), a <b>Alquimia</b> (os processos de transformação simbolizados em cartas como A Morte e A Temperança) e a <b>Numerologia</b> (o significado de cada número dentro da jornada dos naipes).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTRUTURA -->
+  <section id="sec-estrutura">
+    <div class="section-head">
+      <h2>Estrutura do Baralho</h2>
+      <p>Como as 78 cartas se organizam — e por que essa divisão importa na hora de ler.</p>
+    </div>
+    <div class="prose two-col">
+      <div>
+        <p>O baralho de Tarô é composto por <b>78 cartas</b>, divididas em dois grandes grupos:</p>
+        <h4>Arcanos Maiores (22 cartas)</h4>
+        <p>Numerados de 0 (O Louco) a 21 (O Mundo), representam grandes forças arquetípicas, temas espirituais e etapas de transformação profunda. Quando aparecem em uma leitura, costumam indicar que o assunto tratado é significativo, estrutural, ligado ao destino ou à jornada de vida da pessoa — e não apenas a um detalhe passageiro.</p>
+        <h4>Arcanos Menores (56 cartas)</h4>
+        <p>Divididos em quatro naipes de 14 cartas cada (Ás ao 10, mais quatro figuras de corte), tratam do cotidiano: emoções, pensamentos, ações e questões materiais. Se os Maiores são os capítulos de um livro, os Menores são as frases dentro de cada capítulo — o detalhe fino da experiência diária.</p>
+      </div>
+      <div>
+        <h4>Como os dois grupos trabalham juntos</h4>
+        <p>Uma leitura equilibrada normalmente mistura os dois grupos. Muitos Arcanos Menores sugerem que uma leitura predominantemente material ou cotidiana; muitos Arcanos Maiores sugerem uma fase de grande peso simbólico. A proporção entre eles, dentro de uma tiragem, já é, por si só, uma informação importante.</p>
+        <h4>A jornada do Louco</h4>
+        <p>Os 22 Arcanos Maiores também podem ser lidos como uma sequência narrativa única: a <b>Jornada do Louco</b>, do início inocente (O Louco) até a totalidade e realização (O Mundo), passando por provações, quedas, mortes simbólicas e renascimentos. Compreender essa jornada ajuda a sentir onde, dentro dela, a pergunta da pessoa consulente se encontra.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCANOS MAIORES -->
+  <section id="sec-maiores">
+    <div class="section-head">
+      <h2>Arcanos Maiores</h2>
+      <p>As 22 grandes cartas da jornada. Clique em qualquer uma para abrir sua página completa.</p>
+    </div>
+    <div class="grid" id="majorGrid"></div>
+  </section>
+
+  <!-- NAIPES -->
+  <section id="sec-naipes">
+    <div class="section-head">
+      <h2>Naipes</h2>
+      <p>Os quatro territórios dos Arcanos Menores — cada um governado por um elemento e uma área da vida.</p>
+    </div>
+    <div class="grid" id="suitGrid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));"></div>
+  </section>
+
+  <!-- CORTES -->
+  <section id="sec-cortes">
+    <div class="section-head">
+      <h2>Figuras da Corte</h2>
+      <p>Pajem, Cavaleiro, Rainha e Rei — os quatro papéis que cada naipe assume.</p>
+    </div>
+    <div class="grid" id="courtGrid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));"></div>
+  </section>
+
+  <!-- ARCANOS MENORES -->
+  <section id="sec-menores">
+    <div class="section-head">
+      <h2>Arcanos Menores</h2>
+      <p>As 56 cartas do cotidiano, organizadas por naipe. Clique para abrir cada carta.</p>
+    </div>
+    <div id="minorContainer"></div>
+  </section>
+
+  <!-- SIMBOLISMO -->
+  <section id="sec-simbolismo">
+    <div class="section-head">
+      <h2>Simbolismo</h2>
+      <p>Os elementos visuais que se repetem carta após carta — e o que cada um sussurra.</p>
+    </div>
+    <div class="grid" id="symbolGrid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr));"></div>
+  </section>
+
+  <!-- TIRAGENS -->
+  <section id="sec-tiragens">
+    <div class="section-head">
+      <h2>Como Ler o Tarô</h2>
+      <p>Preparação, embaralhamento e o cultivo da intuição antes de qualquer tiragem.</p>
+    </div>
+    <div class="prose two-col" style="margin-bottom:60px;">
+      <div>
+        <h4>Preparando o ambiente</h4>
+        <p>Escolha um espaço tranquilo, sem pressa. Muitos leitores acendem uma vela ou queimam ervas para marcar a transição entre o cotidiano e o momento de leitura — não por superstição, mas porque o ritual ajuda a mente a desacelerar.</p>
+        <h4>Limpeza energética</h4>
+        <p>Antes de usar um baralho novo, ou periodicamente, bata levemente as cartas contra a mesa, deixe-as ao luar, ou simplesmente reorganize-as embaralhando bem — o gesto físico de "misturar tudo de novo" já cumpre essa função simbólica de reinício.</p>
+        <h4>Embaralhar e cortar</h4>
+        <p>Embaralhe até sentir que é suficiente — não há número mágico. Corte o baralho em três montes com a mão não-dominante (associada à intuição) e reúna-os antes de puxar as cartas.</p>
+      </div>
+      <div>
+        <h4>Formulando perguntas</h4>
+        <p>Perguntas abertas ("o que preciso entender sobre...") tendem a gerar leituras mais ricas do que perguntas fechadas de sim/não. Evite perguntas sobre terceiros sem o consentimento deles; direcione o foco para o que está ao seu alcance mudar.</p>
+        <h4>Interpretando respostas</h4>
+        <p>Observe primeiro a impressão geral da tiragem — cartas claras ou sombrias, muitos Maiores ou muitos Menores, naipe predominante — antes de mergulhar carta a carta. O significado de uma carta sempre se ajusta pela posição na tiragem e pelas cartas vizinhas.</p>
+        <h4>Desenvolvendo a intuição</h4>
+        <p>Estude uma carta por dia. Antes de checar o significado "oficial", anote suas próprias impressões olhando apenas para a imagem. Com o tempo, sua leitura pessoal e o significado tradicional começam a dialogar.</p>
+        <h4>Erros comuns</h4>
+        <p>Ler apenas palavras-chave sem observar a imagem; ignorar a posição da carta na tiragem; forçar um significado positivo em toda carta difícil; e reler a mesma pergunta repetidamente até obter a resposta desejada.</p>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>Cartas Invertidas</h2>
+      <p>Quando e como considerar a orientação invertida de uma carta.</p>
+    </div>
+    <div class="prose two-col" style="margin-bottom:60px;">
+      <div>
+        <p>Usar ou não cartas invertidas é uma escolha do leitor — ambas as tradições são válidas. Quando usadas, elas costumam indicar energia bloqueada, atrasada, internalizada ou expressa de forma excessiva/desequilibrada, em vez de simplesmente "o oposto" do significado ereto.</p>
+      </div>
+      <div>
+        <p><b style="color:var(--gold-light)">Não use</b> cartas invertidas se isso atrapalhar sua fluidez de leitura — muitos leitores experientes preferem extrair nuances apenas da posição na tiragem e das cartas vizinhas, o que é igualmente válido.</p>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>Tiragens</h2>
+      <p>Uma biblioteca de métodos, do mais simples ao mais elaborado.</p>
+    </div>
+    <div id="spreadsContainer"></div>
+  </section>
+
+  <!-- COMBINAÇÕES -->
+  <section id="sec-combinacoes">
+    <div class="section-head">
+      <h2>Combinações entre Cartas</h2>
+      <p>Nenhuma carta existe sozinha: as vizinhas mudam completamente o tom de uma leitura.</p>
+    </div>
+    <div class="prose two-col">
+      <div>
+        <h4>Como uma carta modifica outra</h4>
+        <p>Uma carta desafiadora ao lado de uma carta de apoio suaviza sua leitura; duas cartas do mesmo naipe reforçam o tema daquele naipe; vários Arcanos Maiores juntos elevam o peso simbólico de toda a tiragem.</p>
+        <h4>Combinações positivas</h4>
+        <ul style="padding-left:20px;">
+          <li>O Sol + Dez de Copas — alegria plena e realização compartilhada.</li>
+          <li>A Estrela + Ás de Copas — renovação emocional e esperança concreta.</li>
+          <li>O Mundo + Três de Paus — expansão internacional, ciclo bem-sucedido se abrindo para o próximo.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Combinações que pedem atenção</h4>
+        <ul style="padding-left:20px;">
+          <li>A Torre + Dez de Espadas — colapso seguido de um fim inevitável; sugere render-se à mudança em vez de resistir.</li>
+          <li>O Diabo + Cinco de Copas — apego a um padrão doloroso; convite a olhar o que ainda não foi liberado.</li>
+        </ul>
+        <h4>Combinações no amor e no trabalho</h4>
+        <p><b style="color:var(--gold-light)">Amor:</b> Dois de Copas perto d'Os Enamorados reforça escolha consciente e alinhamento mútuo. <b style="color:var(--gold-light)">Trabalho:</b> O Mago perto do Rei de Ouros indica competência reconhecida e recompensada materialmente.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GLOSSÁRIO -->
+  <section id="sec-glossario">
+    <div class="section-head">
+      <h2>Glossário</h2>
+      <p>Os termos que aparecem repetidamente neste grimório.</p>
+    </div>
+    <div id="glossaryContainer"></div>
+  </section>
+
+  <!-- FAVORITOS -->
+  <section id="sec-favoritos">
+    <div class="section-head">
+      <h2>Favoritos</h2>
+      <p>As cartas que você marcou para consultar depois. Ficam guardadas aqui, mesmo quando você fechar o grimório.</p>
+    </div>
+    <div class="grid" id="favGrid"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="flame-mini"><span></span></div>
+  <div>Grimório do Tarô — feito à mão, folha por folha, capítulo por capítulo.</div>
+</footer>
+
+<!-- MODAL -->
+<div id="modalOverlay">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script>
+/* ============ DATA: MAJOR ARCANA ============ */
+const MAJOR = [
+{id:'louco',n:0,name:'O Louco',kw:'início, espontaneidade, fé no desconhecido',el:'Ar',pl:'Urano',sg:'—',
+ sum:'O começo absoluto. Um passo dado sem certeza de onde vai pisar, movido por confiança e curiosidade.',
+ desc:'O Louco caminha à beira de um precipício, olhando para o céu em vez de olhar para o chão — a trouxa no ombro carrega tudo o que ele precisa, mesmo que pareça pouco. Um cão salta ao seu lado, alerta, como se avisasse de um risco que o Louco escolhe ignorar. Ele não é ingênuo por não ver o perigo: é corajoso por segui-lo mesmo assim.',
+ sym:[['Precipício','o risco visível que a mente racional evitaria'],['Trouxa','experiências passadas, levadas de forma leve, sem peso'],['Cão branco','instinto e proteção, o aviso que acompanha todo início'],['Sol ao fundo','o potencial ilimitado de um caminho ainda não escrito'],['Rosa branca','pureza de intenção']],
+ ger:'Um novo começo se abre — sem mapa, sem garantias, mas com potencial genuíno. É hora de agir com fé, mesmo sem ter todas as respostas.',
+ amor:'Uma conexão espontânea, leve, sem as amarras de expectativas antigas. Pode ser o início de algo real ou apenas um flerte com a liberdade.',
+ trab:'Uma oportunidade não convencional; mudar de área, começar um negócio, dizer sim a algo fora do plano original.',
+ fin:'Disposição a arriscar; bom momento para começar, arriscado para especular sem limites.',
+ sau:'Energia para recomeçar hábitos; atenção a decisões impulsivas sobre o corpo.',
+ inv:'Imprudência, ingenuidade, agir sem pensar nas consequências, ou o oposto: medo paralisante de dar o primeiro passo.',
+ cons:'Dê o passo — mas mantenha um mínimo de atenção ao que está ao seu redor.',
+ luz:'Coragem, abertura, confiança na vida.', sombra:'Irresponsabilidade, negação do risco real.',
+ comb:'Perto d\'O Mago, sugere que a ideia espontânea pode virar projeto concreto. Perto d\'A Torre, alerta para começar de novo sem repetir o mesmo erro.',
+ cur:'É o único Arcano numerado como 0, podendo ser lido tanto no início quanto no fim da jornada — o eterno recomeço.'},
+
+{id:'mago',n:1,name:'O Mago',kw:'poder pessoal, ação, manifestação',el:'Ar',pl:'Mercúrio',sg:'Gêmeos/Virgem',
+ sum:'A vontade transformada em realidade. Todas as ferramentas necessárias já estão sobre a mesa.',
+ desc:'Uma mão aponta para o céu, a outra para a terra — o Mago é o canal entre a ideia e a matéria. Sobre sua mesa estão os quatro naipes: copa, espada, bastão e ouro, representando os quatro elementos à sua disposição. Acima de sua cabeça, o símbolo do infinito.',
+ sym:[['Infinito sobre a cabeça','potencial ilimitado quando a vontade está alinhada'],['Mesa com os quatro naipes','domínio sobre todos os recursos disponíveis'],['Cinto de ouro em cobra','sabedoria cíclica, energia que se renova'],['Flores brancas e vermelhas','pureza de intenção unida à paixão de agir']],
+ ger:'Você tem tudo o que precisa agora mesmo. É hora de agir, comunicar sua ideia e transformar potencial em resultado concreto.',
+ amor:'Iniciativa clara; a pessoa que dá o primeiro passo, que comunica intenções com confiança.',
+ trab:'Habilidade reconhecida, novos projetos, bom momento para lançar algo ou se apresentar.',
+ fin:'Capacidade de gerar recursos através de habilidade própria; foco gera resultado.',
+ sau:'Vitalidade e clareza mental; bom momento para iniciar tratamentos ou rotinas.',
+ inv:'Manipulação, uso de talento para enganar, ou o oposto: potencial não utilizado, bloqueio criativo.',
+ cons:'Confie na sua capacidade — mas seja honesto sobre a intenção por trás da ação.',
+ luz:'Habilidade, foco, comunicação eficaz.', sombra:'Manipulação, arrogância, ilusionismo.',
+ comb:'Perto d\'A Sacerdotisa, une ação e intuição. Perto d\'O Diabo, alerta para talento usado com má-fé.',
+ cur:'O símbolo do infinito (∞) sobre sua cabeça só se popularizou nas versões pós-Rider-Waite; baralhos antigos usavam um chapéu comum.'},
+
+{id:'sacerdotisa',n:2,name:'A Sacerdotisa',kw:'intuição, mistério, saber interior',el:'Água',pl:'Lua',sg:'—',
+ sum:'O conhecimento que não vem de livros, mas do silêncio. Guardiã de segredos ainda não prontos para serem revelados.',
+ desc:'Sentada entre dois pilares — um preto (Boaz), um branco (Jachin) —, ela guarda a entrada de um templo cujo véu está bordado com romãs e palmeiras. Um pergaminho, a Torá, repousa em seu colo, parcialmente oculto: nem tudo está pronto para ser lido.',
+ sym:[['Pilares B e J','dualidade, o limiar entre consciente e inconsciente'],['Véu de romãs','fertilidade oculta, o mistério que precisa ser atravessado'],['Lua crescente aos pés','ciclos, intuição, o feminino receptivo'],['Pergaminho parcialmente coberto','conhecimento que ainda aguarda o momento certo']],
+ ger:'Ouça o que você já sabe, mas ainda não disse em voz alta. As respostas vêm do silêncio, não da pressa.',
+ amor:'Mistério, algo não dito, atração magnética que ainda não se tornou palavra.',
+ trab:'Confie nos bastidores antes de agir; nem toda informação deve ser revelada agora.',
+ fin:'Reservas ocultas, recursos guardados; não é hora de expor todos os planos.',
+ sau:'Escute sinais sutis do corpo antes que se tornem sintomas evidentes.',
+ inv:'Segredos que causam dano por serem guardados demais, desconexão da própria intuição.',
+ cons:'Pause antes de agir. A resposta certa ainda está amadurecendo.',
+ luz:'Sabedoria receptiva, discernimento silencioso.', sombra:'Segredos tóxicos, negação da própria voz interior.',
+ comb:'Perto d\'A Lua, intensifica a necessidade de confiar no invisível. Perto d\'O Mago, equilibra ação com escuta.',
+ cur:'É a única figura feminina entre os quatro primeiros Arcanos que não está associada à maternidade ou governo — ela representa puro conhecimento.'},
+
+{id:'imperatriz',n:3,name:'A Imperatriz',kw:'abundância, fertilidade, criação',el:'Terra',pl:'Vênus',sg:'—',
+ sum:'A força criativa da natureza em pleno florescimento — gerar, nutrir, fazer crescer.',
+ desc:'Reclinada em uma almofada rodeada de trigo dourado e uma floresta densa, com um rio correndo próximo, ela usa um vestido estampado com romãs, símbolo de fertilidade. Um coração com o símbolo de Vênus marca seu escudo.',
+ sym:[['Trigo maduro','abundância, colheita, fartura merecida'],['Rio','fluxo emocional e criativo constante'],['Coroa de 12 estrelas','conexão com os ciclos do zodíaco'],['Almofadas macias','conforto, sensualidade, prazer legítimo']],
+ ger:'Um período fértil de crescimento, criação ou cuidado. Seja com um projeto, uma relação ou um filho — algo está pronto para florescer.',
+ amor:'Afeto generoso, sensualidade, possibilidade de gravidez ou de aprofundar intimidade.',
+ trab:'Projetos criativos florescem; bom momento para investir tempo em algo que precisa crescer aos poucos.',
+ fin:'Abundância material, mas ligada ao cuidado — evite excessos por puro conforto.',
+ sau:'Corpo em harmonia; atenção a temas de fertilidade e nutrição.',
+ inv:'Bloqueio criativo, dependência excessiva do conforto, negligência consigo mesma.',
+ cons:'Permita-se crescer no seu próprio tempo, sem pressa artificial.',
+ luz:'Nutrição, criatividade fértil, prazer saudável.', sombra:'Superproteção, estagnação por excesso de conforto.',
+ comb:'Perto d\'O Imperador, une criação e estrutura. Perto de Quatro de Paus, indica lar sendo construído com afeto.',
+ cur:'Vênus, seu planeta regente, também governa Touro e Libra — os dois signos ligados à beleza e ao prazer no zodíaco tradicional.'},
+
+{id:'imperador',n:4,name:'O Imperador',kw:'estrutura, autoridade, disciplina',el:'Fogo',pl:'Áries',sg:'Áries',
+ sum:'A ordem que permite que algo dure. Autoridade construída com esforço, não herdada por acaso.',
+ desc:'Sentado em um trono de pedra decorado com cabeças de carneiro (símbolo de Áries), ele segura um ceptro em formato de ankh egípcio — vida — e um globo dourado — domínio. Atrás dele, montanhas áridas revelam um reino conquistado com disciplina, não dado de presente.',
+ sym:[['Trono de pedra','estrutura permanente, fundação sólida'],['Cabeças de carneiro','energia de Áries: iniciativa e determinação'],['Ceptro ankh','vida canalizada através da vontade'],['Montanhas ao fundo','terreno difícil já dominado']],
+ ger:'É hora de trazer estrutura, regras claras e disciplina a uma situação que estava solta demais.',
+ amor:'Estabilidade, compromisso sério, alguém que oferece segurança — ou rigidez excessiva se em sombra.',
+ trab:'Liderança, organização, bom momento para estabelecer sistemas e hierarquias claras.',
+ fin:'Planejamento de longo prazo, controle orçamentário, construção patrimonial sólida.',
+ sau:'Rotina disciplinada traz resultados; atenção à rigidez que vira estresse.',
+ inv:'Autoritarismo, controle excessivo, rigidez que sufoca em vez de proteger.',
+ cons:'Construa a estrutura, mas deixe espaço para ela respirar.',
+ luz:'Liderança justa, proteção, ordem.', sombra:'Tirania, controle, inflexibilidade.',
+ comb:'Perto da Imperatriz, une regra e criação. Perto d\'A Torre, alerta para estrutura rígida prestes a ruir.',
+ cur:'É o único Arcano Maior cujo elemento (Fogo) e signo regente (Áries) coincidem exatamente com a mesma energia cardinal.'},
+
+{id:'hierofante',n:5,name:'O Hierofante',kw:'tradição, ensino, estrutura espiritual',el:'Terra',pl:'Touro',sg:'Touro',
+ sum:'O guardião das tradições, o professor que transmite um saber já testado pelo tempo.',
+ desc:'Sentado entre dois pilares num templo, com a mão direita erguida em gesto de bênção e um ceptro triplo na esquerda, ele recebe dois acólitos ajoelhados. Chaves cruzadas aos seus pés simbolizam o acesso ao conhecimento sagrado.',
+ sym:[['Chaves cruzadas','acesso a conhecimento oculto, consciente e inconsciente'],['Ceptro triplo','autoridade sobre os três planos: físico, mental, espiritual'],['Acólitos ajoelhados','aprendizado através da tradição e da comunidade'],['Coroa tripla','hierarquia espiritual estabelecida']],
+ ger:'Convite a aprender com quem já percorreu o caminho, ou a seguir uma estrutura testada em vez de reinventar tudo sozinho.',
+ amor:'Relação convencional, compromisso formal, casamento; ou busca por orientação de terceiros.',
+ trab:'Mentoria, educação, certificações, seguir os procedimentos estabelecidos da instituição.',
+ fin:'Decisões conservadoras, aconselhamento profissional antes de agir.',
+ sau:'Buscar orientação médica tradicional; confiar em métodos já validados.',
+ inv:'Dogmatismo, rebeldia contra estruturas necessárias, ou conformismo vazio sem questionamento.',
+ cons:'Aprenda com quem sabe — mas não abra mão do seu próprio discernimento.',
+ luz:'Sabedoria compartilhada, ensino, comunidade.', sombra:'Rigidez dogmática, autoridade abusada.',
+ comb:'Perto d\'Os Enamorados, sugere um compromisso formalizado. Perto d\'O Louco, tensão entre tradição e ruptura.',
+ cur:'Também é chamado de "O Papa" em baralhos tradicionais; a versão Rider-Waite suavizou a referência religiosa direta.'},
+
+{id:'enamorados',n:6,name:'Os Enamorados',kw:'escolha, união, alinhamento de valores',el:'Ar',pl:'Mercúrio',sg:'Gêmeos',
+ sum:'Uma escolha que revela quem você realmente é — nem sempre sobre romance, sempre sobre valores.',
+ desc:'Um homem e uma mulher nus, sem vergonha, estão sob a bênção de um anjo (Rafael) que paira entre eles. Atrás da mulher, a árvore do conhecimento com uma serpente; atrás do homem, a árvore da vida em chamas — a escolha entre impulso e propósito.',
+ sym:[['Anjo Rafael','bênção divina sobre a escolha consciente'],['Sol ao fundo','clareza, verdade revelada'],['Árvore com serpente','tentação, conhecimento que precisa ser integrado, não temido'],['Montanha entre os dois','o caminho de crescimento pessoal que cada um ainda percorrerá']],
+ ger:'Uma decisão importante se apresenta — escolher entre dois caminhos exige alinhar-se com seus valores mais profundos, não apenas com o desejo do momento.',
+ amor:'União verdadeira baseada em valores compartilhados; também pode indicar uma escolha entre duas pessoas ou caminhos.',
+ trab:'Parceria, sociedade, escolha entre propostas — decida pelo que é coerente com quem você é.',
+ fin:'Decisão financeira compartilhada; alinhamento de valores antes de unir recursos.',
+ sau:'Escolhas de estilo de vida que refletem valores pessoais, não pressão externa.',
+ inv:'Desalinhamento de valores, escolha por impulso, infidelidade, indecisão prolongada.',
+ cons:'Escolha pelo que é verdadeiro para você, não pelo que parece mais fácil.',
+ luz:'Autenticidade, harmonia, escolha consciente.', sombra:'Tentação, desonestidade, decisão por medo.',
+ comb:'Perto d\'O Diabo, tensão entre escolha livre e vício. Perto d\'A Estrela, escolha alinhada com esperança genuína.',
+ cur:'No Tarô de Marselha antigo, esta carta mostrava um homem entre duas mulheres — Amor e Virtude — antes de a Rider-Waite reformular a cena.'},
+
+{id:'carro',n:7,name:'O Carro',kw:'vontade, direção, vitória através do foco',el:'Água',pl:'Câncer',sg:'Câncer',
+ sum:'Avançar apesar das forças opostas, através de disciplina mental, não de força bruta.',
+ desc:'Um guerreiro em armadura estelar dirige um carro puxado por duas esfinges — uma preta, uma branca —, que puxariam em direções opostas se não fossem controladas apenas pela vontade, já que não há rédeas visíveis.',
+ sym:[['Esfinges preta e branca','forças opostas dentro de nós, controladas por foco interno'],['Ausência de rédeas','domínio through vontade pura, não força física'],['Estrelas no dossel','proteção cósmica sobre a jornada'],['Cidade ao fundo','o lugar de conforto que está sendo deixado para trás']],
+ ger:'Determinação e foco levam à vitória, mesmo em meio a forças conflitantes. É hora de tomar as rédeas — mentalmente, não à força.',
+ amor:'Superar obstáculos para manter a relação em movimento; cuidado com controle excessivo sobre o parceiro.',
+ trab:'Progresso rápido através de disciplina; liderança de projeto exigindo foco total.',
+ fin:'Conquista através de esforço direcionado; viagens ligadas a negócios.',
+ sau:'Força de vontade ajuda na recuperação; risco de ignorar limites físicos por teimosia.',
+ inv:'Perda de direção, agressividade, tentar controlar através da força em vez do foco.',
+ cons:'Mantenha o olhar no destino — as forças opostas só te paralisam se você perder o foco.',
+ luz:'Determinação, autocontrole, vitória merecida.', sombra:'Agressividade, teimosia destrutiva, perda de rumo.',
+ comb:'Perto d\'A Força, mostra que o controle vem da suavidade, não da imposição. Perto d\'Oito de Espadas, indica sensação de estar preso apesar do impulso de avançar.',
+ cur:'A ausência de rédeas visíveis é um dos detalhes mais debatidos entre tarólogos — alguns leem isso como perigo, outros como maestria total.'},
+
+{id:'forca',n:8,name:'A Força',kw:'coragem suave, domínio interno, paciência',el:'Fogo',pl:'Leão',sg:'Leão',
+ sum:'O verdadeiro poder não grita — ele acalma. Domar através da compaixão, não da violência.',
+ desc:'Uma mulher, vestida de branco e com uma grinalda de flores (símbolo do infinito acima da cabeça, como no Mago), abre suavemente a boca de um leão com as próprias mãos, sem esforço aparente, sem medo no rosto.',
+ sym:[['Infinito sobre a cabeça','poder ilimitado quando alinhado à compaixão'],['Leão domado com suavidade','instintos internos acolhidos, não reprimidos'],['Grinalda de flores','vitória obtida sem violência'],['Montanhas ao fundo','desafios já superados com paciência']],
+ ger:'A verdadeira força vem da paciência e da compaixão consigo mesmo, não do combate direto contra os próprios instintos ou contra os outros.',
+ amor:'Paciência com as imperfeições do outro; domar ciúmes ou impulsividade com compreensão.',
+ trab:'Liderar pelo exemplo e pela calma, não pela imposição; persistência silenciosa gera respeito.',
+ fin:'Paciência em investimentos; resistir ao impulso de decisões precipitadas.',
+ sau:'Cura através do acolhimento das próprias emoções, não da repressão; força interior sustenta a recuperação.',
+ inv:'Autossabotagem, insegurança disfarçada de agressividade, ou submissão excessiva.',
+ cons:'Você não precisa vencer pela força — sua paciência já é a vitória.',
+ luz:'Coragem serena, autocompaixão, domínio emocional.', sombra:'Repressão de instintos, insegurança oculta.',
+ comb:'Perto d\'O Diabo, indica domar um vício com compaixão, não punição. Perto d\'O Sol, força que floresce em alegria genuína.',
+ cur:'Em baralhos anteriores ao Rider-Waite, A Força ocupava a posição 11 e A Justiça a posição 8; Waite trocou a ordem por razões astrológicas ligadas a Leão e Libra.'},
+
+{id:'eremita',n:9,name:'O Eremita',kw:'introspecção, busca interior, orientação solitária',el:'Terra',pl:'Virgem',sg:'Virgem',
+ sum:'Um recuo necessário do mundo para encontrar, na própria luz, a resposta que ninguém mais pode dar.',
+ desc:'No topo de uma montanha, envolto em um manto cinza, um velho segura uma lanterna com uma estrela de seis pontas dentro — a Estrela de Salomão — e um cajado que sustenta seus passos lentos e deliberados.',
+ sym:[['Lanterna com estrela','a própria sabedoria interior iluminando o caminho'],['Cajado','apoio da experiência acumulada'],['Topo da montanha','distância necessária para ver com clareza'],['Manto cinza','neutralidade, ausência de pressa ou vaidade']],
+ ger:'Um momento de retirada, reflexão e busca interior. As respostas não estão lá fora agora — estão em silêncio, dentro de você.',
+ amor:'Necessidade de espaço e tempo sozinho antes de decidir sobre uma relação; período de menor busca romântica.',
+ trab:'Pesquisa, planejamento cuidadoso, trabalho solitário e especializado.',
+ fin:'Reavaliação cautelosa antes de qualquer movimento; conselho de um especialista experiente.',
+ sau:'Necessidade de descanso e introspecção; escutar o corpo em vez de forçar produtividade.',
+ inv:'Isolamento excessivo, solidão que já não ajuda, recusa em pedir ajuda quando necessário.',
+ cons:'Permita-se esse recuo — mas não deixe que ele vire fuga permanente.',
+ luz:'Sabedoria, autoconhecimento, orientação genuína.', sombra:'Isolamento nocivo, arrogância intelectual.',
+ comb:'Perto d\'A Sacerdotisa, aprofunda a busca por conhecimento silencioso. Perto do Dez de Copas, contraste entre solidão temporária e desejo de conexão.',
+ cur:'A lanterna do Eremita é frequentemente comparada à luz d\'A Estrela — uma ilumina o caminho individual, a outra ilumina a esperança coletiva.'},
+
+{id:'roda',n:10,name:'A Roda da Fortuna',kw:'ciclos, destino, mudança inevitável',el:'Fogo',pl:'Júpiter',sg:'—',
+ sum:'A vida se move em ciclos que não controlamos totalmente — o que sobe, desce; o que desce, volta a subir.',
+ desc:'Uma grande roda gira no céu, cercada por criaturas simbólicas nos quatro cantos (touro, leão, águia, homem — os quatro evangelistas/elementos fixos), enquanto uma esfinge equilibrada no topo segura uma espada, representando o equilíbrio necessário mesmo em meio à mudança.',
+ sym:[['Esfinge no topo','equilíbrio necessário durante a mudança'],['Serpente descendo','forças que puxam para baixo, entropia'],['Anúbis subindo','forças que elevam, evolução'],['Letras TARO/ROTA','o jogo de palavras entre Tarô, Roda e Torá']],
+ ger:'Uma mudança de ciclo está em curso, trazida por forças maiores do que sua vontade individual. Aceitar o movimento é mais eficaz do que resistir a ele.',
+ amor:'Uma virada no relacionamento — para melhor ou pior — trazida por circunstâncias externas.',
+ trab:'Mudança de sorte profissional; oportunidade inesperada ou reviravolta imprevista.',
+ fin:'Flutuação financeira natural; não é hora de se apegar rigidamente a um único plano.',
+ sau:'Ciclos naturais do corpo; períodos de melhora e piora que fazem parte de um processo maior.',
+ inv:'Resistência à mudança inevitável, sensação de azar contínuo, repetição de um mesmo padrão.',
+ cons:'Não lute contra o ciclo — posicione-se para aproveitar o próximo giro.',
+ luz:'Fluidez, aceitação, oportunidade trazida pelo movimento da vida.', sombra:'Resistência, sensação de vitimização pelo destino.',
+ comb:'Perto d\'A Torre, indica que a mudança de ciclo será abrupta, não gradual. Perto d\'O Sol, o giro da roda favorece claramente o consulente.',
+ cur:'As letras T-A-R-O ao redor da roda também podem ser lidas como R-O-T-A (roda, em latim) ou até T-O-R-A, unindo os três significados numa única imagem.'},
+
+{id:'justica',n:11,name:'A Justiça',kw:'equilíbrio, verdade, consequência justa',el:'Ar',pl:'Libra',sg:'Libra',
+ sum:'Cada ação retorna em proporção justa. Nenhum atalho engana a balança por muito tempo.',
+ desc:'Sentada entre dois pilares, ela segura uma espada erguida na mão direita — clareza cortante — e uma balança equilibrada na esquerda — julgamento imparcial. Seu olhar é direto, sem véu, ao contrário d\'A Sacerdotisa.',
+ sym:[['Espada erguida','verdade que corta ilusões'],['Balança equilibrada','avaliação justa de causa e efeito'],['Ausência de véu','transparência total, nada oculto'],['Pilares retos','estrutura legal e social que sustenta a ordem']],
+ ger:'Uma decisão justa está sendo tomada, ou uma consequência merecida está se manifestando. É hora de agir com integridade e assumir responsabilidade.',
+ amor:'Necessidade de honestidade e equilíbrio mútuo; decisões legais como contratos ou divórcios.',
+ trab:'Contratos, questões legais, avaliações de desempenho justas; colher o que foi plantado.',
+ fin:'Questões legais/tributárias; resultado proporcional ao esforço investido.',
+ sau:'Diagnóstico claro; necessidade de tratar a causa, não apenas o sintoma.',
+ inv:'Injustiça, desonestidade, evitar responsabilidade, processos legais desfavoráveis.',
+ cons:'Seja íntegro mesmo quando ninguém está observando — a balança sempre se ajusta.',
+ luz:'Verdade, integridade, responsabilidade.', sombra:'Rigidez punitiva, desonestidade, vitimização.',
+ comb:'Perto d\'O Julgamento, reforça um acerto de contas definitivo. Perto d\'Os Enamorados, decisão que exige honestidade total.',
+ cur:'É uma das poucas cartas cuja imagem quase não mudou entre o Tarô de Marselha e o Rider-Waite — símbolo de justiça atravessa séculos praticamente intacto.'},
+
+{id:'enforcado',n:12,name:'O Enforcado',kw:'pausa, rendição, nova perspectiva',el:'Água',pl:'Netuno',sg:'—',
+ sum:'Ver o mundo de cabeça para baixo revela o que a pressa jamais mostraria.',
+ desc:'Um homem pendurado pelo pé em uma árvore viva (Yggdrasil, a árvore do mundo em algumas leituras), com as mãos atrás das costas e um halo dourado ao redor da cabeça — expressão serena, não de sofrimento.',
+ sym:[['Halo dourado','iluminação obtida através da rendição, não da luta'],['Postura invertida','perspectiva completamente nova sobre a mesma situação'],['Árvore viva','sacrifício que gera crescimento, não morte definitiva'],['Expressão calma','aceitação, não resistência']],
+ ger:'Um momento de pausa forçada ou voluntária que, embora frustrante, revela uma perspectiva nova e necessária. Resistir só prolonga o desconforto.',
+ amor:'Necessidade de ver a relação sob um novo ângulo; período de espera ou sacrifício por algo maior.',
+ trab:'Projeto suspenso ou atrasado; a pausa pode revelar uma abordagem melhor do que a original.',
+ fin:'Momento de espera antes de qualquer movimento; nada progride à força agora.',
+ sau:'Necessidade de repouso, mesmo que pareça improdutivo; a cura às vezes exige imobilidade.',
+ inv:'Resistência inútil à pausa necessária, sensação de sacrifício sem sentido, estagnação prolongada.',
+ cons:'Solte o controle — a resposta está do outro lado da rendição, não da luta.',
+ luz:'Sabedoria através da entrega, nova perspectiva.', sombra:'Vitimização, martírio desnecessário.',
+ comb:'Perto d\'A Morte, indica um fim que só se completa através da aceitação. Perto d\'A Estrela, a rendição já está gerando esperança silenciosa.',
+ cur:'Historicamente, a imagem remete a uma antiga forma de punição pública na Itália medieval, usada contra traidores — mas o simbolismo do Tarô inverteu completamente seu significado para algo positivo.'},
+
+{id:'morte',n:13,name:'A Morte',kw:'fim inevitável, transformação, renascimento',el:'Água',pl:'Escorpião',sg:'Escorpião',
+ sum:'Quase nunca sobre morte literal — sobre o fim necessário de um ciclo para que outro possa começar.',
+ desc:'Um esqueleto em armadura, montado em um cavalo branco, carrega uma bandeira com uma rosa de cinco pétalas (vida através da morte). Um rei já caído, uma criança, uma jovem e um bispo reagem de formas diferentes à sua chegada — ninguém escapa, mas cada um a recebe à sua maneira.',
+ sym:[['Rosa branca na bandeira','beleza e vida que persistem através da transformação'],['Cavalo branco','pureza inevitável do processo natural'],['Sol nascendo entre torres','renovação certa, mesmo após o fim'],['Figuras reagindo de formas diferentes','como cada pessoa enfrenta o mesmo fim inevitável']],
+ ger:'Um ciclo está terminando de forma definitiva para abrir espaço a algo novo. Resistir prolonga o sofrimento; aceitar acelera a transformação.',
+ amor:'Fim de uma fase (não necessariamente da relação); transformação profunda na forma de amar.',
+ trab:'Encerramento de um projeto, cargo ou fase profissional, abrindo espaço para reinvenção.',
+ fin:'Corte necessário de gastos ou hábitos antigos que já não servem.',
+ sau:'Fim de um sintoma ou de um padrão prejudicial; início de um processo de cura mais profundo.',
+ inv:'Resistência à mudança inevitável, estagnação dolorosa, medo paralisante do fim.',
+ cons:'Deixe morrer o que já cumpriu seu papel — é o único jeito do novo nascer.',
+ luz:'Transformação, libertação, recomeço genuíno.', sombra:'Resistência, apego destrutivo ao que já acabou.',
+ comb:'Perto d\'O Sol, o fim abre espaço direto para alegria. Perto d\'A Torre, uma dupla ruptura, mas seguida de reconstrução mais sólida.',
+ cur:'É a carta mais temida por iniciantes, mas raramente indica morte física em leituras — os tarólogos experientes quase sempre a leem como transformação simbólica.'},
+
+{id:'temperanca',n:14,name:'A Temperança',kw:'equilíbrio, integração, paciência alquímica',el:'Fogo',pl:'Sagitário',sg:'Sagitário',
+ sum:'A arte de misturar opostos até encontrar o meio-termo certo — nem rápido, nem forçado.',
+ desc:'Um anjo com um pé na água e outro na terra verte líquido entre dois cálices, sem derramar uma gota — equilíbrio perfeito entre elementos opostos. Um caminho dourado leva a montanhas distantes, sob uma coroa de sol nascente.',
+ sym:[['Um pé na água, outro na terra','equilíbrio entre emoção e materialidade'],['Líquido fluindo entre cálices','integração de opostos sem perda'],['Triângulo no peito','harmonia entre corpo, mente e espírito'],['Caminho até as montanhas','processo gradual rumo à realização']],
+ ger:'Um momento de encontrar o equilíbrio certo entre forças opostas — moderação, paciência e integração trazem harmonia duradoura.',
+ amor:'Relação equilibrada, compromisso construído aos poucos, paciência com as diferenças do outro.',
+ trab:'Colaboração entre áreas diferentes; paciência traz melhores resultados do que pressa.',
+ fin:'Planejamento equilibrado; evitar tanto excesso quanto escassez extrema.',
+ sau:'Cura gradual através de hábitos moderados, não de mudanças radicais e insustentáveis.',
+ inv:'Desequilíbrio, excesso, impaciência que sabota um processo que precisava de tempo.',
+ cons:'Misture com calma — o resultado certo não pode ser apressado.',
+ luz:'Harmonia, paciência, integração saudável.', sombra:'Extremos, impaciência, desequilíbrio.',
+ comb:'Perto d\'O Diabo, contraste entre equilíbrio consciente e excesso vicioso. Perto d\'Os Enamorados, união que se sustenta pelo equilíbrio mútuo.',
+ cur:'É uma das quatro cartas "virtude" dos Arcanos Maiores, ao lado de A Força, A Justiça e (em alguns sistemas) O Eremita.'},
+
+{id:'diabo',n:15,name:'O Diabo',kw:'apego, vício, ilusão de prisão',el:'Terra',pl:'Capricórnio',sg:'Capricórnio',
+ sum:'As correntes que mais prendem são as que aceitamos sem perceber que poderíamos soltar.',
+ desc:'Uma figura com chifres e asas de morcego domina um homem e uma mulher acorrentados a seus pés — mas as correntes estão frouxas, quase caindo, revelando que a prisão é mais escolha do que destino.',
+ sym:[['Correntes frouxas','prisão que é, na verdade, opcional'],['Chifres e pentagrama invertido','instintos primitivos não integrados conscientemente'],['Tocha invertida','luz e vitalidade desperdiçadas'],['Figuras humanas com pequenos chifres','como o apego molda gradualmente quem o carrega']],
+ ger:'Um padrão de apego, vício ou autossabotagem está em jogo — reconhecer que a prisão é parcialmente escolhida é o primeiro passo para se libertar.',
+ amor:'Relação de dependência ou controle; atração intensa que pode ser tóxica se não observada com honestidade.',
+ trab:'Ambiente tóxico, sensação de estar preso a um emprego ou hábito profissional prejudicial.',
+ fin:'Dívidas, consumismo compulsivo, apego material que ultrapassa a necessidade real.',
+ sau:'Vícios, padrões compulsivos, negligência do corpo por prazer imediato.',
+ inv:'Libertação de um padrão destrutivo, ou o oposto: negação total do problema.',
+ cons:'Olhe para as correntes de perto — muitas vezes elas já estão soltas.',
+ luz:'Consciência sobre o próprio apego, poder de se libertar.', sombra:'Vício, manipulação, negação.',
+ comb:'Perto d\'A Força, mostra que domar o próprio "diabo" exige compaixão, não repressão. Perto d\'A Torre, um colapso que finalmente rompe o padrão de prisão.',
+ cur:'O pentagrama invertido na testa da figura é frequentemente mal interpretado como satanismo — na simbologia do Tarô, representa apenas a matéria dominando o espírito.'},
+
+{id:'torre',n:16,name:'A Torre',kw:'colapso súbito, revelação, ruptura necessária',el:'Fogo',pl:'Marte',sg:'—',
+ sum:'Uma estrutura falsa desaba de forma repentina — dolorosa, mas necessária para reconstruir sobre uma base real.',
+ desc:'Um raio atinge o topo de uma torre construída sobre rocha, derrubando sua coroa e lançando duas figuras ao chão. As chamas saem das janelas — nada resta da ilusão de segurança que a torre representava.',
+ sym:[['Raio','verdade súbita e inegável'],['Coroa caindo','queda de uma autoridade ou crença falsa'],['Figuras em queda livre','perda de controle diante do inevitável'],['Torre construída sobre rocha','fundação que parecia sólida, mas era ilusória']],
+ ger:'Uma ruptura súbita revela que algo não era o que parecia. Por mais desestabilizador que seja, esse colapso abre espaço para uma base mais honesta.',
+ amor:'Revelação abrupta que muda tudo — uma verdade que estava escondida vem à tona.',
+ fin:'Perda financeira repentina; necessidade de reconstruir com fundações mais realistas.',
+ trab:'Demissão inesperada, colapso de um projeto, ou revelação que muda todo o rumo profissional.',
+ sau:'Diagnóstico ou crise súbita que exige atenção imediata; ponto de virada abrupto.',
+ inv:'Resistência à mudança inevitável, medo do colapso prolongando o sofrimento desnecessariamente.',
+ cons:'Deixe cair o que era ilusão — a reconstrução só é possível depois.',
+ luz:'Verdade libertadora, ruptura necessária.', sombra:'Caos evitável por teimosia, destruição desnecessária.',
+ comb:'Perto d\'A Estrela, mostra que depois do colapso vem esperança genuína. Perto d\'O Diabo, o colapso rompe finalmente um padrão de prisão antigo.',
+ cur:'É, junto com A Morte, uma das cartas mais temidas — mas tarólogos frequentemente a consideram uma bênção disfarçada, pois remove ilusões que impediam o crescimento real.'},
+
+{id:'estrela',n:17,name:'A Estrela',kw:'esperança, cura, fé renovada',el:'Ar',pl:'Aquário',sg:'Aquário',
+ sum:'Depois da tempestade da Torre, a calma retorna — e com ela, uma esperança genuína, não ingênua.',
+ desc:'Uma mulher nua ajoelha-se à beira de um lago, vertendo água de dois jarros — um na terra, outro na água — sob um céu com uma grande estrela central cercada por sete menores. Um ibis pousa em uma árvore próxima.',
+ sym:[['Estrela central de oito pontas','clareza espiritual e propósito'],['Sete estrelas menores','os sete chakras, ou os sete corpos celestes clássicos'],['Água vertida em terra e lago','nutrição tanto do consciente quanto do inconsciente'],['Nudez sem vergonha','autenticidade total, sem máscaras']],
+ ger:'Um período de cura, renovação da fé e reconexão com o propósito, depois de uma fase difícil. A esperança aqui é real, não ingênua.',
+ amor:'Cura de mágoas antigas; abertura genuína para confiar de novo.',
+ trab:'Inspiração renovada; projetos alinhados com um propósito maior, não apenas com sobrevivência.',
+ fin:'Melhora gradual e sustentável depois de um período difícil.',
+ sau:'Recuperação, renovação da vitalidade, reconexão com práticas de autocuidado.',
+ inv:'Desespero, perda temporária de fé, desconexão do propósito.',
+ cons:'Confie no processo de cura — ele já está em andamento, mesmo que devagar.',
+ luz:'Esperança fundamentada, cura, inspiração.', sombra:'Desilusão, desespero, expectativas irreais.',
+ comb:'Perto d\'O Sol, a esperança se concretiza plenamente. Perto d\'A Torre, mostra a luz que surge logo depois do colapso.',
+ cur:'A imagem da mulher vertendo água em dois lugares diferentes é uma das referências mais diretas à alquimia dentro de todo o baralho.'},
+
+{id:'lua',n:18,name:'A Lua',kw:'ilusão, intuição, medos ocultos',el:'Água',pl:'Peixes',sg:'Peixes',
+ sum:'Nem tudo é o que parece sob a luz da lua — mas o caminho, mesmo incerto, ainda pode ser percorrido.',
+ desc:'Um caminho serpenteia entre duas torres, sob uma lua com rosto humano que chora gotas prateadas. Um cão e um lobo uivam para ela, enquanto uma lagosta emerge das águas escuras — o inconsciente subindo à superfície.',
+ sym:[['Lua com rosto','emoções e medos que ganham forma própria'],['Cão e lobo uivando','o instinto domesticado e o instinto selvagem, ambos reais'],['Lagosta emergindo da água','medos primitivos vindos do inconsciente profundo'],['Caminho entre torres','uma jornada incerta, mas ainda possível de trilhar']],
+ ger:'Um período de incerteza, confusão ou ilusão — nem tudo está claro agora, e tentar forçar clareza pode piorar. Confie na intuição para atravessar.',
+ amor:'Insegurança, medos não ditos, possível desonestidade ou mal-entendido que precisa de mais clareza.',
+ trab:'Situação confusa, informações incompletas; cuidado com decisões baseadas em suposições.',
+ fin:'Falta de clareza sobre números ou acordos; verifique antes de assinar ou investir.',
+ sau:'Ansiedade, distúrbios do sono, sintomas difíceis de diagnosticar; escute o corpo com paciência.',
+ inv:'Confusão se dissipando, revelação de verdade oculta, ou paranoia intensificada.',
+ cons:'Não force clareza agora — atravesse com cuidado e a névoa vai se dissipar sozinha.',
+ luz:'Intuição profunda, imaginação, sensibilidade.', sombra:'Ilusão, ansiedade, autoengano.',
+ comb:'Perto d\'O Sol, a confusão está prestes a se resolver. Perto d\'A Sacerdotisa, reforça a necessidade de confiar puramente na intuição.',
+ cur:'É uma das poucas cartas do Tarô sem nenhuma figura humana central — os protagonistas são animais, o que reforça seu caráter instintivo.'},
+
+{id:'sol',n:19,name:'O Sol',kw:'alegria, vitalidade, sucesso claro',el:'Fogo',pl:'Sol',sg:'—',
+ sum:'A clareza plena, a alegria sem reservas — tudo o que estava oculto agora está visível e é bom.',
+ desc:'Uma criança nua monta um cavalo branco sob um sol radiante com rosto humano, diante de um muro de girassóis voltados para a luz. Uma bandeira vermelha tremula, sem medo, sem esconder nada.',
+ sym:[['Criança nua','pureza, alegria sem máscaras'],['Girassóis voltados ao sol','crescimento em direção à verdade e à luz'],['Cavalo branco','pureza de propósito, movimento confiante'],['Sol com rosto humano','vitalidade pessoal, clareza total']],
+ ger:'Um período de clareza, sucesso e alegria genuína. O que estava difícil se resolve, e a verdade traz alívio, não ameaça.',
+ amor:'Felicidade compartilhada, relação transparente e alegre, possível notícia sobre uma criança.',
+ trab:'Reconhecimento merecido, sucesso visível, projetos que finalmente dão certo.',
+ fin:'Prosperidade clara, resultado positivo de esforços anteriores.',
+ sau:'Vitalidade plena, recuperação completa, energia renovada.',
+ inv:'Otimismo exagerado que ignora problemas reais, ou atraso temporário na alegria esperada.',
+ cons:'Aproveite este momento de clareza plenamente — ele é merecido.',
+ luz:'Alegria genuína, sucesso, vitalidade.', sombra:'Arrogância, otimismo ingênuo.',
+ comb:'Perto d\'O Mundo, indica realização plena de um ciclo inteiro. Perto d\'A Torre, alegria que surge logo após a ruptura necessária.',
+ cur:'É consistentemente classificada por tarólogos como a carta mais positiva de todo o baralho — poucas combinações conseguem tornar seu significado realmente negativo.'},
+
+{id:'julgamento',n:20,name:'O Julgamento',kw:'despertar, chamado, avaliação final',el:'Fogo',pl:'Plutão',sg:'—',
+ sum:'Um chamado que não pode mais ser ignorado — hora de acordar para quem você realmente se tornou.',
+ desc:'Um anjo (Gabriel) toca uma trombeta com uma bandeira em cruz, enquanto figuras nuas se erguem de caixões, braços abertos, respondendo ao chamado — um renascimento coletivo diante de uma verdade inegável.',
+ sym:[['Trombeta de Gabriel','chamado que desperta algo adormecido'],['Figuras saindo dos caixões','renascimento depois de um período de latência'],['Montanhas ao fundo','desafios já superados que possibilitam esse despertar'],['Bandeira em cruz','equilíbrio entre os quatro elementos da existência']],
+ ger:'Um chamado interior pede para ser respondido — é hora de avaliar honestamente o caminho percorrido e responder a um propósito maior.',
+ amor:'Reconciliação, perdão, ou clareza definitiva sobre o rumo de uma relação.',
+ trab:'Reconhecimento de um chamado vocacional; avaliação de desempenho importante.',
+ fin:'Acerto de contas, resultado de decisões financeiras passadas se tornando claro.',
+ sau:'Diagnóstico definitivo; despertar para a necessidade de mudança de hábitos.',
+ inv:'Autocrítica excessiva, dificuldade de perdoar (a si mesmo ou a outros), recusa em responder ao chamado.',
+ cons:'Responda ao chamado — ignorá-lo só adia o inevitável.',
+ luz:'Renascimento, clareza de propósito, perdão.', sombra:'Culpa paralisante, autojulgamento severo.',
+ comb:'Perto d\'O Mundo, indica a conclusão plena de um grande ciclo de vida. Perto d\'A Justiça, reforça um acerto de contas definitivo e justo.',
+ cur:'A cruz na bandeira de Gabriel é idêntica à usada em bandeiras de socorro medievais — reforçando a ideia de um chamado de resgate espiritual.'},
+
+{id:'mundo',n:21,name:'O Mundo',kw:'realização, totalidade, conclusão de ciclo',el:'Terra',pl:'Saturno',sg:'—',
+ sum:'O fim da jornada do Louco — tudo o que foi vivido se integra em totalidade e realização.',
+ desc:'Uma figura dança suspensa dentro de uma grinalda de louros, segurando dois cajados, cercada nos quatro cantos pelas mesmas criaturas d\'A Roda da Fortuna — touro, leão, águia e homem — agora em harmonia, não em disputa.',
+ sym:[['Grinalda de louros','vitória completa, ciclo perfeito'],['As quatro criaturas','integração total dos quatro elementos'],['Dança suspensa','leveza alcançada depois de todo o esforço da jornada'],['Dois cajados','equilíbrio entre dar e receber']],
+ ger:'Um ciclo importante chega à sua conclusão plena e bem-sucedida. Tudo o que foi trabalhado se integra — e um novo ciclo, em outro nível, já pode começar.',
+ amor:'Relação plena e realizada; sensação de completude mútua.',
+ trab:'Conclusão bem-sucedida de um grande projeto; reconhecimento internacional ou de grande alcance.',
+ fin:'Realização financeira significativa, resultado da jornada completa, não de sorte isolada.',
+ sau:'Sensação de plenitude e equilíbrio total entre corpo, mente e espírito.',
+ inv:'Ciclo inacabado, sensação de estar quase lá sem realmente concluir, atalhos que impedem a integração completa.',
+ cons:'Celebre a conclusão — e prepare-se, com leveza, para o próximo ciclo que já se anuncia.',
+ luz:'Plenitude, integração, sucesso completo.', sombra:'Estagnação por medo de recomeçar, ciclos inacabados.',
+ comb:'Perto d\'O Louco, fecha e reabre a jornada inteira — um ciclo se completa exatamente onde outro começa. Perto d\'O Sol, realização plena com alegria genuína.',
+ cur:'É a última carta numerada dos Arcanos Maiores — mas tarólogos frequentemente a leem ao lado d\'O Louco (0) para lembrar que toda conclusão é também um novo início.'}
+];
+
+/* ============ DATA: SUITS ============ */
+const SUITS = [
+ {id:'copas',name:'Copas',el:'Água',rep:'emoções, relacionamentos, vínculos afetivos',area:'amor, amizade, vida emocional, criatividade sentimental',emo:'amor, empatia, intuição, vulnerabilidade',prof:'artistas, terapeutas, cuidadores, conselheiros',sg:'Câncer, Escorpião, Peixes',cor:'azul e prateado',energ:'receptiva, fluida, introspectiva',arq:'o Amante, o Curador, o Sonhador'},
+ {id:'espadas',name:'Espadas',el:'Ar',rep:'pensamento, comunicação, conflito, verdade',area:'mente, decisões, desafios, justiça, comunicação',emo:'clareza, ansiedade, tensão mental, honestidade',prof:'advogados, escritores, estrategistas, jornalistas',sg:'Gêmeos, Libra, Aquário',cor:'prateado e amarelo pálido',energ:'cortante, rápida, analítica',arq:'o Estrategista, o Justiceiro, o Crítico'},
+ {id:'paus',name:'Paus',el:'Fogo',rep:'ação, paixão, criatividade, ambição',area:'trabalho, projetos, sexualidade, energia vital',emo:'entusiasmo, impulsividade, coragem, desejo',prof:'empreendedores, atletas, líderes, artistas performáticos',sg:'Áries, Leão, Sagitário',cor:'vermelho e laranja',energ:'expansiva, impulsiva, ardente',arq:'o Pioneiro, o Guerreiro, o Visionário'},
+ {id:'ouros',name:'Ouros',el:'Terra',rep:'matéria, corpo, dinheiro, trabalho concreto',area:'finanças, carreira, saúde física, segurança material',emo:'estabilidade, praticidade, apego material, segurança',prof:'empresários, banqueiros, agricultores, artesãos',sg:'Touro, Virgem, Capricórnio',cor:'dourado e verde',energ:'estável, lenta, concreta',arq:'o Construtor, o Provedor, o Mestre artesão'}
+];
+
+/* ============ DATA: COURT ============ */
+const COURT = [
+ {id:'pajem',name:'Pajem',desc:'O aprendiz. Representa o início de uma habilidade, uma mensagem, uma curiosidade recém-desperta. Pode simbolizar uma pessoa jovem ou uma energia jovem em qualquer idade — quem ainda está aprendendo aquele naipe.',comp:'situação: início de aprendizado, notícia chegando, curiosidade genuína.'},
+ {id:'cavaleiro',name:'Cavaleiro',desc:'O que age. Representa movimento, busca ativa, uma missão em curso — o naipe em ação plena, às vezes com impulsividade. Pode indicar uma pessoa em trânsito ou uma fase de busca intensa.',comp:'situação: ação decisiva, movimento rápido, busca de um objetivo específico.'},
+ {id:'rainha',name:'Rainha',desc:'A que nutre e domina internamente. Representa a maturidade emocional daquele naipe, o domínio interno de sua energia. Pode indicar uma pessoa madura ou a integração pessoal daquela força.',comp:'situação: maturidade emocional, domínio interno do tema do naipe.'},
+ {id:'rei',name:'Rei',desc:'O que domina externamente. Representa autoridade, domínio consolidado e expressão pública daquele naipe. Pode indicar uma pessoa em posição de liderança ou a expressão madura e externa daquela energia.',comp:'situação: autoridade reconhecida, domínio externo e prático do tema do naipe.'}
+];
+
+/* ============ DATA: MINOR ARCANA ============ */
+function buildMinor(){
+ const ranks = [
+  {r:'01',label:'Ás'},{r:'02',label:'Dois'},{r:'03',label:'Três'},{r:'04',label:'Quatro'},{r:'05',label:'Cinco'},
+  {r:'06',label:'Seis'},{r:'07',label:'Sete'},{r:'08',label:'Oito'},{r:'09',label:'Nove'},{r:'10',label:'Dez'},
+  {r:'11',label:'Pajem'},{r:'12',label:'Cavaleiro'},{r:'13',label:'Rainha'},{r:'14',label:'Rei'}
+ ];
+ const content = {
+  copas:[
+   ['novos sentimentos, amor transbordando','Um sentimento novo e puro transborda — o início de uma conexão emocional profunda ou de uma onda criativa inesperada.','Bloqueio emocional, oportunidade de amor recusada ou não percebida.'],
+   ['parceria, conexão mútua','Duas pessoas se encontram em igualdade emocional — atração, parceria ou reconciliação genuína.','Desequilíbrio na relação, rompimento, conexão unilateral.'],
+   ['celebração, amizade','Momento de comemorar em comunidade — amizades, celebrações, apoio mútuo genuíno.','Excessos, fofoca, celebração vazia ou grupo tóxico.'],
+   ['apatia, tédio diante de uma oferta','Uma oportunidade emocional é oferecida, mas o tédio ou a insatisfação impedem de vê-la.','Despertar do torpor, nova motivação surgindo depois da estagnação.'],
+   ['perda, luto, arrependimento','Foco na perda, ignorando o que ainda resta de pé; momento de luto necessário.','Aceitação gradual, esperança retornando depois da dor.'],
+   ['nostalgia, memórias, reencontro','Lembranças do passado trazem conforto, ou um reencontro reaviva sentimentos antigos.','Ficar preso ao passado, incapacidade de seguir em frente.'],
+   ['fantasias, muitas escolhas ilusórias','Excesso de opções ou fantasias dificulta decidir o que é real e o que é ilusão.','Clareza chegando, escolha finalmente definida.'],
+   ['partida em busca de algo maior','Abandonar uma situação emocionalmente insatisfatória em busca de significado mais profundo.','Medo de seguir adiante, retorno precipitado ao que foi deixado.'],
+   ['satisfação, desejo realizado','Contentamento emocional, desejos sendo realizados, gratidão genuína.','Satisfação superficial, excesso, prazer vazio.'],
+   ['felicidade em família, harmonia plena','Realização emocional completa, especialmente em contexto familiar e doméstico.','Desarmonia no lar, família fragmentada, expectativas não realizadas.'],
+   ['mensagens do coração, sensibilidade criativa','Notícias emocionais, uma pessoa sensível e criativa, o início de um dom artístico ou empático.','Imaturidade emocional, mensagens mal interpretadas.'],
+   ['convite romântico, seguir o coração','Um convite romântico ou uma proposta guiada pela emoção; alguém que segue o coração.','Humor instável, promessas vazias, sedução enganosa.'],
+   ['intuição, compaixão, cuidado','Profunda inteligência emocional; alguém (ou uma energia própria) que cuida com empatia genuína.','Insegurança emocional, dependência afetiva, autossacrifício excessivo.'],
+   ['equilíbrio emocional, sabedoria afetiva','Domínio maduro das próprias emoções; conselheiro emocional confiável.','Manipulação emocional, frieza disfarçada de controle.']
+  ],
+  espadas:[
+   ['clareza mental, verdade revelada','Uma ideia nova e clara corta a confusão; verdade inegável se revela.','Confusão, informação distorcida, clareza que vira caos.'],
+   ['impasse, decisão evitada','Duas opções em tensão, uma decisão sendo adiada por medo de escolher errado.','Indecisão prolongada além do sustentável, informação finalmente chegando.'],
+   ['dor, mágoa, traição','Coração ferido pela verdade; luto emocional necessário mesmo que doloroso.','Início da cicatrização, perdão possível, dor ainda recente.'],
+   ['pausa forçada, recuperação','Necessidade de descanso após esgotamento mental ou físico.','Retorno forçado à ação antes da hora, esgotamento não resolvido.'],
+   ['conflito, vitória vazia','Discussão ou derrota que deixa um gosto amargo mesmo quando "vencida".','Reconciliação, deixar uma briga antiga finalmente para trás.'],
+   ['transição, deixar o difícil para trás','Movimento consciente para longe de águas turbulentas, rumo a calmaria.','Resistência à mudança necessária, dificuldade de seguir adiante.'],
+   ['estratégia, ação dissimulada','Plano cuidadoso, possivelmente enganoso; agir nos bastidores.','Confissão, remorso, estratégia sendo descoberta.'],
+   ['sensação de aprisionamento mental','Restrição autoimposta pelo próprio medo, mesmo quando a saída existe.','Libertação, percepção de que a prisão era mais mental do que real.'],
+   ['ansiedade, preocupação, insônia','Medos amplificados pela mente à noite; ansiedade que precisa de acolhimento.','Esperança retornando após uma crise de ansiedade intensa.'],
+   ['fim doloroso, ponto mais baixo','Um encerramento difícil, mas que já não pode piorar — o fundo do poço.','Recuperação lenta e gradual depois do colapso.'],
+   ['curiosidade vigilante, novas ideias','Mente ágil, curiosa, atenta a tudo — início de aprendizado intelectual.','Fofoca, imaturidade intelectual, informação usada sem cuidado.'],
+   ['ação rápida, ambição direta','Movimento decidido e ambicioso, às vezes precipitado.','Imprudência, agressividade verbal, ação sem pensar nas consequências.'],
+   ['independência, percepção afiada','Clareza cortante, independência emocional e intelectual.','Frieza, amargura, isolamento por autoproteção excessiva.'],
+   ['autoridade lógica, verdade estruturada','Domínio intelectual maduro, liderança através da razão e da ética.','Abuso de poder, manipulação através da lógica ou de meias-verdades.']
+  ],
+  paus:[
+   ['inspiração, novo impulso criativo','Uma centelha de inspiração pede para ser seguida — potencial criativo em estado puro.','Falta de direção, ideia que não sai do papel, atraso frustrante.'],
+   ['planejamento, decisão sobre o futuro','Momento de planejar os próximos passos, avaliando o caminho antes de agir.','Medo de arriscar, planejamento que nunca se transforma em ação.'],
+   ['expansão, visão de longo prazo','Os primeiros resultados aparecem, abrindo caminho para expansão maior.','Obstáculos inesperados no crescimento, atraso nos planos.'],
+   ['celebração, estabilidade, lar','Momento de celebrar uma conquista; construção de um lar ou base sólida.','Instabilidade temporária, celebração adiada.'],
+   ['competição, conflito criativo','Disputa saudável (ou nem tanto) de ideias e egos.','Evitar confronto necessário, tensão não resolvida.'],
+   ['vitória, reconhecimento público','Sucesso visível, reconhecimento merecido pelos esforços.','Orgulho excessivo, queda de status, vitória não reconhecida.'],
+   ['defesa da posição, perseverança','Manter-se firme diante de desafios ou competição.','Sobrecarga, sensação de estar cercado, desistência precoce.'],
+   ['movimento rápido, notícias chegando','Eventos se acelerando; comunicação e progresso rápidos.','Atrasos frustrantes, frustração com a lentidão dos acontecimentos.'],
+   ['resiliência, última resistência','Força reunida para um último esforço, apesar do cansaço.','Exaustão, desconfiança excessiva, paranoia por experiências passadas.'],
+   ['sobrecarga, fardo excessivo','Responsabilidade acumulada além do sustentável.','Momento de liberar o fardo, delegar, pedir ajuda.'],
+   ['entusiasmo, exploração, nova paixão','Energia jovem e curiosa explorando um novo interesse ou projeto.','Falta de foco, entusiasmo que não se sustenta.'],
+   ['aventura, impulsividade apaixonada','Movimento rápido guiado pela paixão; espírito aventureiro.','Impaciência, imprudência, ação precipitada sem planejamento.'],
+   ['confiança, carisma, independência','Energia magnética e autoconfiante, liderança natural e calorosa.','Insegurança disfarçada de arrogância, ciúme, autoritarismo emocional.'],
+   ['liderança visionária, coragem','Liderança madura, capaz de inspirar e conduzir com visão clara.','Autoritarismo, impulsividade excessiva no comando.']
+  ],
+  ouros:[
+   ['nova oportunidade material','Uma oportunidade concreta e promissora se apresenta — sementes de prosperidade.','Oportunidade perdida, atraso material, começo hesitante.'],
+   ['equilíbrio, adaptação, malabarismo','Habilidade de equilibrar múltiplas responsabilidades práticas.','Desorganização financeira, sobrecarga prática, prioridades confusas.'],
+   ['trabalho em equipe, habilidade reconhecida','Colaboração produtiva; talento sendo reconhecido e valorizado.','Falta de colaboração, trabalho individual mal reconhecido.'],
+   ['segurança, controle sobre o material','Estabilidade conquistada, mas com tendência a se apegar demais a ela.','Avareza, medo excessivo de perder o que foi conquistado.'],
+   ['dificuldade financeira, exclusão','Período de escassez material ou sensação de estar à margem.','Recuperação chegando, ajuda a caminho depois da dificuldade.'],
+   ['generosidade, equilíbrio entre dar e receber','Apoio mútuo, generosidade genuína, ajuda oferecida ou recebida com dignidade.','Dívida, dependência, desequilíbrio entre quem dá e quem recebe.'],
+   ['paciência, avaliação de resultados','Momento de avaliar o que foi plantado, sem pressa de colher.','Impaciência, investimento sem retorno visível ainda.'],
+   ['dedicação, aprendizado, maestria','Foco disciplinado no desenvolvimento de uma habilidade prática.','Trabalho malfeito, falta de foco, aprendizado interrompido.'],
+   ['independência conquistada, luxo merecido','Autossuficiência material alcançada através de esforço próprio.','Excesso de trabalho, isolamento, prosperidade sem tempo para aproveitá-la.'],
+   ['legado, riqueza familiar, estabilidade duradoura','Realização material que se estende além de si mesmo, legado para o futuro.','Conflitos de herança, instabilidade familiar em torno de bens materiais.'],
+   ['estudo, novas habilidades práticas','Início de um aprendizado prático concreto; oportunidade de crescimento tangível.','Procrastinação, falta de compromisso com o aprendizado.'],
+   ['rotina, confiabilidade, constância','Trabalho constante e confiável, passos firmes e metódicos.','Estagnação, teimosia, resistência a qualquer mudança de método.'],
+   ['praticidade, nutrição, abundância','Cuidado prático e generoso com o próprio bem-estar e o dos outros.','Negligência material, insegurança quanto aos próprios recursos.'],
+   ['sucesso material, generosidade sólida','Domínio pleno da vida material, segurança que permite generosidade.','Materialismo excessivo, apego desmedido a posses e status.']
+  ]
+ };
+ const out = {};
+ SUITS.forEach(s=>{
+  out[s.id] = ranks.map((rk,i)=>({
+   id:s.id+'-'+rk.r, suit:s.id, rankLabel:rk.label,
+   name: rk.label+' de '+s.name,
+   kw:content[s.id][i][0], up:content[s.id][i][1], inv:content[s.id][i][2],
+   isCourt: i>=10
+  }));
+ });
+ return out;
+}
+const MINOR = buildMinor();
+
+/* ============ DATA: SYMBOLISM ============ */
+const SYMBOLS = [
+ {t:'Cores',d:'Branco: pureza e potencial. Preto: mistério, o desconhecido, o inconsciente. Vermelho: paixão, vitalidade, ação. Azul: emoção, calma, profundidade. Dourado: divindade, realização, luz espiritual.'},
+ {t:'Montanhas',d:'Desafios já enfrentados ou ainda por vir; distância necessária para obter perspectiva, como no Eremita e na Temperança.'},
+ {t:'Água',d:'O inconsciente, as emoções, o fluxo da vida — presente do Louco à Lua, sempre ligada ao que não se controla racionalmente.'},
+ {t:'Flores',d:'Rosas brancas: pureza de intenção. Rosas vermelhas: paixão. Girassóis: alegria voltada para a verdade, como n\'O Sol. Lírios: renovação espiritual.'},
+ {t:'Animais',d:'Cães: instinto leal e aviso. Leões: força interior. Lobos: instinto selvagem não domesticado. Serpentes: transformação, conhecimento, ciclos.'},
+ {t:'Sol',d:'Clareza total, verdade revelada, vitalidade sem disfarces — sempre um símbolo extremamente positivo quando aparece nas cartas.'},
+ {t:'Lua',d:'O inverso do sol: intuição, sombra, o que só é visto pela metade — mistério que precisa ser respeitado, não temido.'},
+ {t:'Estrelas',d:'Orientação, esperança, guia espiritual em meio à escuridão — presentes tanto n\'A Estrela quanto no manto d\'A Sacerdotisa.'},
+ {t:'Vestimentas',d:'Roupas simples indicam humildade ou início de jornada; mantos ricamente bordados indicam domínio e maturidade dentro daquele arquétipo.'},
+ {t:'Objetos (cajados, taças, espadas, moedas)',d:'A própria origem visual dos quatro naipes — cada objeto carrega o elemento e a área de vida que representa.'},
+ {t:'Posição corporal e olhar',d:'Figuras de perfil sugerem foco em um objetivo específico; figuras de frente sugerem confronto direto com quem observa a carta.'},
+ {t:'Número de elementos',d:'A repetição de elementos (três figuras, sete estrelas, doze estrelas) quase sempre remete a simbolismos numerológicos ou astrológicos específicos.'}
+];
+
+/* ============ DATA: SPREADS ============ */
+const SPREADS = [
+ {n:'Carta do Dia',qty:1,obj:'Sintonizar a energia geral do dia.',when:'Toda manhã, como prática diária de estudo e autoconhecimento.',pos:['Tema geral do dia'],how:'Puxe uma única carta e reflita sobre como o tema dela pode se manifestar nas próximas 24 horas.',ex:'O Ás de Paus sugere um dia de nova energia e iniciativa — bom momento para começar algo.',adv:'Simples e rápida, ótima para desenvolver intuição diária.',lim:'Não substitui uma leitura aprofundada para questões complexas.'},
+ {n:'Três Cartas',qty:3,obj:'Visão rápida e clara sobre um tema específico.',when:'Perguntas do dia a dia que precisam de mais contexto que uma carta única.',pos:['Situação atual','Desafio ou obstáculo','Resultado provável'],how:'Formule a pergunta, puxe três cartas em sequência e leia-as como uma pequena narrativa.',ex:'Copas + Espadas + Sol: uma questão emocional difícil está sendo enfrentada com honestidade e caminha para um desfecho feliz.',adv:'Flexível e rápida, adaptável a qualquer área da vida.',lim:'Pouco espaço para nuances em questões muito complexas.'},
+ {n:'Passado, Presente e Futuro',qty:3,obj:'Entender a evolução temporal de uma situação.',when:'Quando é importante entender como uma situação chegou até aqui e para onde caminha.',pos:['Passado (raiz do assunto)','Presente (momento atual)','Futuro provável'],how:'Puxe uma carta para cada posição temporal e observe a continuidade (ou ruptura) entre elas.',ex:'Cinco de Copas no passado, Quatro de Copas no presente e Ás de Copas no futuro sugerem luto sendo processado até uma nova abertura emocional.',adv:'Boa para entender a narrativa completa de uma questão.',lim:'O "futuro" é sempre uma tendência, não uma certeza fixa.'},
+ {n:'Escolha entre Caminhos',qty:5,obj:'Comparar duas ou mais opções antes de decidir.',when:'Decisões concretas com opções bem definidas.',pos:['Situação atual','Caminho A','Consequência do caminho A','Caminho B','Consequência do caminho B'],how:'Puxe uma carta para a situação, depois um par para cada caminho possível.',ex:'Se o "Caminho A" mostra O Carro seguido pelo Dez de Paus, sugere avanço rápido seguido de sobrecarga — vale considerar o ritmo antes de decidir.',adv:'Ajuda a comparar consequências reais de cada escolha.',lim:'Funciona melhor com no máximo duas ou três opções bem definidas.'},
+ {n:'Relacionamentos',qty:6,obj:'Entender a dinâmica entre duas pessoas.',when:'Questões amorosas, familiares ou de amizade.',pos:['Você','O outro','O que une vocês','O que desafia vocês','Conselho','Tendência futura'],how:'Puxe as seis cartas na ordem, comparando as perspectivas de cada lado antes de olhar para o conselho final.',ex:'A Imperatriz (você) e o Cavaleiro de Espadas (o outro) sugerem ritmos emocionais muito diferentes — vale conversar sobre isso abertamente.',adv:'Rica em nuances para questões relacionais complexas.',lim:'Exige honestidade emocional para não distorcer a leitura a seu favor.'},
+ {n:'Trabalho',qty:4,obj:'Avaliar uma situação profissional.',when:'Dúvidas sobre carreira, projetos ou decisões profissionais.',pos:['Situação atual','Obstáculo principal','Recurso disponível','Resultado provável'],how:'Puxe as quatro cartas focando exclusivamente em questões profissionais.',ex:'Nove de Espadas como obstáculo sugere que a ansiedade, não a situação real, é o maior entrave no momento.',adv:'Direta e prática para decisões de carreira.',lim:'Melhor para questões específicas do que para uma visão vocacional ampla.'},
+ {n:'Espiritualidade',qty:3,obj:'Refletir sobre o momento espiritual atual.',when:'Períodos de busca interior, meditação ou prática espiritual.',pos:['Onde você está espiritualmente','O que precisa ser liberado','Para onde sua alma está sendo guiada'],how:'Use em um momento tranquilo, de preferência após meditação breve, antes de puxar as cartas.',ex:'O Eremita seguido pela Morte e pela Estrela sugere um retiro interior que leva a uma transformação profunda e depois à esperança renovada.',adv:'Aprofunda o autoconhecimento além de questões práticas.',lim:'Requer tempo e disposição para reflexão genuína, não é uma leitura rápida.'},
+ {n:'Decisões',qty:3,obj:'Pesar prós e contras de uma decisão específica.',when:'Quando uma escolha binária precisa ser avaliada com mais profundidade.',pos:['A favor da decisão','Contra a decisão','O que você realmente precisa saber'],how:'Puxe as três cartas e compare os dois primeiros antes de deixar a terceira guiar a decisão final.',ex:'Rei de Ouros a favor, Cinco de Paus contra, e A Justiça como carta final sugerem que a decisão deve ser guiada pela ética, não apenas pela vantagem prática.',adv:'Estrutura clara para decisões difíceis.',lim:'Não decide por você — apenas organiza as perspectivas.'},
+ {n:'Mandala',qty:9,obj:'Visão ampla e simbólica de uma fase de vida.',when:'Início de ano, aniversário, ou momentos de grande transição pessoal.',pos:['Centro: tema central','Norte: propósito','Sul: fundação','Leste: novos começos','Oeste: encerramentos','Nordeste','Sudeste','Sudoeste','Noroeste'],how:'Disponha as cartas em formato circular ao redor de uma carta central e leia de forma integrada, começando pelo centro.',ex:'Uma Mandala com muitos Arcanos Maiores indica uma fase de vida especialmente significativa e transformadora.',adv:'Visão profunda e simbólica, ótima para ciclos longos.',lim:'Exige mais tempo e prática para interpretar de forma integrada.'},
+ {n:'Ferradura',qty:7,obj:'Visão panorâmica de uma situação em desenvolvimento.',when:'Questões de médio prazo que envolvem múltiplos fatores.',pos:['Passado','Presente','Futuro próximo','Melhor abordagem','Ambiente ao redor','Obstáculos e ajudas','Resultado final'],how:'Disponha as sete cartas em forma de ferradura e leia em sequência, da esquerda para a direita.',ex:'Uma tiragem com muitas cartas de Ouros sugere que os fatores decisivos da situação são majoritariamente materiais.',adv:'Cobre múltiplos ângulos de uma mesma questão.',lim:'Pode ficar dispersa se a pergunta não for bem definida.'},
+ {n:'Árvore da Vida',qty:10,obj:'Leitura profunda baseada nas dez esferas da Cabala.',when:'Estudo espiritual avançado ou questões existenciais complexas.',pos:['Coroa (propósito maior)','Sabedoria','Entendimento','Misericórdia','Rigor','Beleza (equilíbrio central)','Vitória','Esplendor','Fundação','Reino (manifestação concreta)'],how:'Disponha as dez cartas na formação tradicional da Árvore da Vida cabalística e interprete cada esfera em relação às demais.',ex:'Cartas fortes na esfera de "Beleza" indicam que o equilíbrio central da questão já está bem estabelecido.',adv:'Uma das tiragens mais profundas e filosoficamente ricas do Tarô.',lim:'Requer conhecimento prévio de Cabala para uma leitura completa.'},
+ {n:'Cruz Celta',qty:10,obj:'A tiragem mais completa e tradicional para questões complexas.',when:'Questões importantes que envolvem múltiplas camadas — a tiragem mais respeitada da tradição do Tarô.',pos:['Situação atual','Desafio imediato','Base/passado distante','Passado recente','Objetivo consciente','Futuro próximo','Você mesmo','Ambiente externo','Esperanças e medos','Resultado final'],how:'Disponha as dez cartas na formação clássica em cruz mais coluna lateral, interpretando cada posição em relação ao conjunto.',ex:'Um Diabo na posição de "esperanças e medos" revela que o medo de estar preso é, ele mesmo, o maior obstáculo da situação.',adv:'Extremamente completa, cobre praticamente todos os ângulos relevantes.',lim:'Exige experiência para não se perder na quantidade de informação.'}
+];
+
+/* ============ DATA: GLOSSARY ============ */
+const GLOSSARY = [
+ {t:'Arcano',d:'Do latim arcanum, "segredo" — cada uma das 78 cartas do Tarô, divididas em Maiores e Menores.'},
+ {t:'Arquétipo',d:'Um padrão universal de comportamento ou personalidade, presente em todas as culturas — base simbólica de cada Arcano Maior.'},
+ {t:'Consciência',d:'A parte da mente da qual temos percepção direta, em contraste com o inconsciente representado por cartas como A Lua.'},
+ {t:'Correspondência',d:'A associação de uma carta a elementos externos — planeta, signo, elemento, número — usada para aprofundar sua leitura.'},
+ {t:'Elemento',d:'Um dos quatro princípios fundamentais (Água, Ar, Fogo, Terra) que organiza os naipes e influencia o tom de cada carta.'},
+ {t:'Energia',d:'Termo genérico para a qualidade vibracional ou tema dominante que uma carta ou situação carrega.'},
+ {t:'Intuição',d:'O conhecimento que surge sem raciocínio linear explícito — a principal ferramenta de leitura além do significado tradicional das cartas.'},
+ {t:'Jornada do Louco',d:'A leitura sequencial dos 22 Arcanos Maiores como uma narrativa única de evolução pessoal, do início (O Louco) à totalidade (O Mundo).'},
+ {t:'Naipe',d:'Cada um dos quatro grupos dos Arcanos Menores — Copas, Espadas, Paus e Ouros —, ligado a um elemento e uma área da vida.'},
+ {t:'Oráculo',d:'Termo mais amplo para qualquer sistema de cartas ou objetos usados para consulta e orientação — o Tarô é um tipo específico de oráculo.'},
+ {t:'Sincronicidade',d:'Conceito de Carl Jung usado para descrever coincidências significativas — a ideia de que a carta puxada "por acaso" se relaciona de forma relevante com a pergunta feita.'},
+ {t:'Tiragem',d:'O método específico de dispor as cartas para uma leitura — o número de cartas e o significado de cada posição.'}
+];
+
+/* ============ RENDER ============ */
+function el(html){const d=document.createElement('div');d.innerHTML=html.trim();return d.firstChild;}
+
+function renderMajorGrid(){
+ const grid=document.getElementById('majorGrid');
+ MAJOR.forEach(c=>{
+  const card=el(`<div class="tcard" data-open="major-${c.id}">
+    <span class="fav-star" data-fav="major-${c.id}">★</span>
+    <div class="num">${String(c.n).padStart(2,'0')}</div>
+    <div class="nm">${c.name}</div>
+    <div class="kw">${c.kw.split(',')[0]}</div>
+  </div>`);
+  grid.appendChild(card);
+ });
+}
+
+function renderSuitGrid(){
+ const grid=document.getElementById('suitGrid');
+ SUITS.forEach(s=>{
+  grid.appendChild(el(`<div class="tcard" data-open="suit-${s.id}" style="text-align:left;">
+    <div class="nm" style="margin-bottom:8px;">${s.name}</div>
+    <div class="kw">Elemento: ${s.el}</div>
+    <div class="kw">${s.rep}</div>
+  </div>`));
+ });
+}
+
+function renderCourtGrid(){
+ const grid=document.getElementById('courtGrid');
+ COURT.forEach(c=>{
+  grid.appendChild(el(`<div class="tcard" data-open="court-${c.id}" style="text-align:left;">
+    <div class="nm" style="margin-bottom:8px;">${c.name}</div>
+    <div class="kw">${c.desc.split('.')[0]}.</div>
+  </div>`));
+ });
+}
+
+function renderMinor(){
+ const container=document.getElementById('minorContainer');
+ SUITS.forEach(s=>{
+  const block=el(`<div class="suit-block">
+    <div class="suit-title"><h3>${s.name}</h3></div>
+    <div class="suit-sub">${s.el} · ${s.rep}</div>
+    <div class="grid" id="minorGrid-${s.id}"></div>
+  </div>`);
+  container.appendChild(block);
+  const g=block.querySelector('.grid');
+  MINOR[s.id].forEach(c=>{
+   g.appendChild(el(`<div class="tcard" data-open="minor-${c.id}">
+     <span class="fav-star" data-fav="minor-${c.id}">★</span>
+     <div class="num">${c.rankLabel}</div>
+     <div class="nm">${c.name}</div>
+     <div class="kw">${c.kw.split(',')[0]}</div>
+   </div>`));
+  });
+ });
+}
+
+function renderSymbols(){
+ const grid=document.getElementById('symbolGrid');
+ SYMBOLS.forEach(s=>{
+  grid.appendChild(el(`<div class="tcard" style="text-align:left;cursor:default;">
+    <div class="nm" style="margin-bottom:8px;">${s.t}</div>
+    <div class="kw" style="font-style:normal;line-height:1.5;">${s.d}</div>
+  </div>`));
+ });
+}
+
+function renderSpreads(){
+ const container=document.getElementById('spreadsContainer');
+ SPREADS.forEach(s=>{
+  container.appendChild(el(`<div class="spread-card">
+    <h3>${s.n}</h3>
+    <div class="spread-meta"><span>${s.qty} carta${s.qty>1?'s':''}</span><span>Objetivo: ${s.obj}</span></div>
+    <p><b style="color:var(--gold-light)">Quando usar:</b> ${s.when}</p>
+    <p style="margin-top:8px;"><b style="color:var(--gold-light)">Posições:</b></p>
+    <ol>${s.pos.map(p=>`<li>${p}</li>`).join('')}</ol>
+    <p style="margin-top:10px;"><b style="color:var(--gold-light)">Como interpretar:</b> ${s.how}</p>
+    <p style="margin-top:8px;"><b style="color:var(--gold-light)">Exemplo prático:</b> ${s.ex}</p>
+    <p style="margin-top:8px;"><b style="color:var(--gold-light)">Vantagens:</b> ${s.adv} &nbsp;|&nbsp; <b style="color:var(--gold-light)">Limitações:</b> ${s.lim}</p>
+  </div>`));
+ });
+}
+
+function renderGlossary(){
+ const container=document.getElementById('glossaryContainer');
+ GLOSSARY.forEach(g=>{
+  container.appendChild(el(`<div class="gloss-item"><b>${g.t}</b><p>${g.d}</p></div>`));
+ });
+}
+
+/* ============ MODAL LOGIC ============ */
+function openModal(key){
+ const [type,...rest]=key.split('-');
+ const id=rest.join('-');
+ let html='';
+ if(type==='major'){
+  const c=MAJOR.find(x=>x.id===id);
+  html=`
+   <div class="eyebrow2">Arcano Maior · ${String(c.n).padStart(2,'0')}</div>
+   <h2>${c.name}</h2>
+   <div class="tags"><span class="tag">${c.el}</span><span class="tag">${c.pl}</span><span class="tag">${c.sg}</span></div>
+   <div class="modal-section"><p style="font-style:italic;color:var(--lavender);">${c.sum}</p></div>
+   <div class="modal-section"><h4>Descrição da carta</h4><p>${c.desc}</p></div>
+   <div class="modal-section"><h4>Simbolismo</h4><ul>${c.sym.map(s=>`<li><b style="color:var(--gold-light)">${s[0]}:</b> ${s[1]}</li>`).join('')}</ul></div>
+   <div class="modal-section"><h4>Significados por área da vida</h4>
+    <div class="meaning-grid">
+     <div><b>Geral</b>${c.ger}</div>
+     <div><b>Amor</b>${c.amor}</div>
+     <div><b>Trabalho</b>${c.trab}</div>
+     <div><b>Financeiro</b>${c.fin}</div>
+     <div><b>Saúde</b>${c.sau}</div>
+     <div><b>Invertida</b>${c.inv}</div>
+    </div>
+   </div>
+   <div class="modal-section"><h4>Conselho</h4><p>${c.cons}</p></div>
+   <div class="modal-section"><h4>Aspectos</h4><p><b style="color:var(--gold-light)">Luz:</b> ${c.luz} &nbsp;·&nbsp; <b style="color:var(--gold-light)">Sombra:</b> ${c.sombra}</p></div>
+   <div class="modal-section"><h4>Combinações frequentes</h4><p>${c.comb}</p></div>
+   <div class="modal-section"><h4>Curiosidade</h4><p>${c.cur}</p></div>
+  `;
+ } else if(type==='minor'){
+  const suitId=id.split('-')[0];
+  const c=MINOR[suitId].find(x=>x.id===id);
+  const s=SUITS.find(x=>x.id===suitId);
+  html=`
+   <div class="eyebrow2">Arcano Menor · ${s.name}</div>
+   <h2>${c.name}</h2>
+   <div class="tags"><span class="tag">${s.el}</span><span class="tag">${c.kw}</span></div>
+   <div class="modal-section"><h4>Significado do naipe</h4><p>${s.rep} — área da vida: ${s.area}.</p></div>
+   <div class="modal-section"><h4>Significados</h4>
+    <div class="meaning-grid">
+     <div><b>Ereta</b>${c.up}</div>
+     <div><b>Invertida</b>${c.inv}</div>
+    </div>
+   </div>
+   ${c.isCourt?`<div class="modal-section"><h4>Sobre esta figura de corte</h4><p>${COURT.find(x=>x.id===({'11':'pajem','12':'cavaleiro','13':'rainha','14':'rei'})[c.id.split('-')[1]]).desc}</p></div>`:''}
+  `;
+ } else if(type==='suit'){
+  const s=SUITS.find(x=>x.id===id);
+  html=`
+   <div class="eyebrow2">Naipe</div>
+   <h2>${s.name}</h2>
+   <div class="tags"><span class="tag">${s.el}</span><span class="tag">${s.cor}</span></div>
+   <div class="modal-section"><h4>Representação</h4><p>${s.rep}</p></div>
+   <div class="modal-section"><h4>Área da vida</h4><p>${s.area}</p></div>
+   <div class="modal-section"><h4>Emoções relacionadas</h4><p>${s.emo}</p></div>
+   <div class="modal-section"><h4>Profissões associadas</h4><p>${s.prof}</p></div>
+   <div class="modal-section"><h4>Signos afins</h4><p>${s.sg}</p></div>
+   <div class="modal-section"><h4>Energia</h4><p>${s.energ}</p></div>
+   <div class="modal-section"><h4>Arquétipos</h4><p>${s.arq}</p></div>
+  `;
+ } else if(type==='court'){
+  const c=COURT.find(x=>x.id===id);
+  html=`
+   <div class="eyebrow2">Figura da Corte</div>
+   <h2>${c.name}</h2>
+   <div class="modal-section"><p>${c.desc}</p></div>
+   <div class="modal-section"><h4>Em uma leitura</h4><p>${c.comp}</p></div>
+  `;
+ }
+ document.getElementById('modalContent').innerHTML = `
+   <button class="modal-close" id="modalClose">✕</button>
+   ${(type==='major'||type==='minor') ? `<button class="modal-fav" data-fav="${key}" id="modalFav">★</button>` : ''}
+   ${html}`;
+ document.getElementById('modalOverlay').classList.add('open');
+ document.getElementById('modalClose').onclick = closeModal;
+ const favBtn=document.getElementById('modalFav');
+ if(favBtn){
+  updateFavButton(favBtn,key);
+  /* No separate onclick here: modalFav carries data-fav, and the
+     delegated body click-listener already calls toggleFav for it.
+     A second handler here would double-fire and cancel itself. */
+ }
+}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');}
+document.getElementById('modalOverlay').addEventListener('click',e=>{if(e.target.id==='modalOverlay')closeModal();});
+
+/* ============ NAV ============ */
+document.body.addEventListener('click',e=>{
+ const navTarget=e.target.closest('[data-nav]');
+ if(navTarget){
+  const id=navTarget.getAttribute('data-nav');
+  if(id==='home'){document.getElementById('sec-home').scrollIntoView({behavior:'smooth'});return;}
+  const target=document.getElementById('sec-'+id);
+  if(target) target.scrollIntoView({behavior:'smooth'});
+  return;
+ }
+ const openTarget=e.target.closest('[data-open]');
+ if(openTarget && !e.target.closest('.fav-star')){
+  openModal(openTarget.getAttribute('data-open'));
+  return;
+ }
+ const favTarget=e.target.closest('[data-fav]');
+ if(favTarget){
+  e.stopPropagation();
+  toggleFav(favTarget.getAttribute('data-fav'));
+ }
+});
+
+/* ============ FAVORITES (persistent storage) ============ */
+let favorites=[];
+async function loadFavorites(){
+ try{
+  const res=await window.storage.get('favorites');
+  favorites = res && res.value ? JSON.parse(res.value) : [];
+ }catch(e){ favorites=[]; }
+ refreshFavIcons();
+ renderFavGrid();
+}
+async function saveFavorites(){
+ try{ await window.storage.set('favorites', JSON.stringify(favorites)); }catch(e){}
+}
+function toggleFav(key){
+ const idx=favorites.indexOf(key);
+ if(idx>-1) favorites.splice(idx,1); else favorites.push(key);
+ saveFavorites();
+ refreshFavIcons();
+ renderFavGrid();
+}
+function refreshFavIcons(){
+ document.querySelectorAll('.fav-star[data-fav]').forEach(s=>{
+  s.classList.toggle('active', favorites.includes(s.getAttribute('data-fav')));
+ });
+ const modalFav=document.getElementById('modalFav');
+ if(modalFav) updateFavButton(modalFav, modalFav.getAttribute('data-fav'));
+}
+function updateFavButton(btn,key){
+ btn.classList.toggle('active', favorites.includes(key));
+}
+function renderFavGrid(){
+ const grid=document.getElementById('favGrid');
+ grid.innerHTML='';
+ if(favorites.length===0){
+  grid.innerHTML='<div class="empty-fav">Nenhuma carta favoritada ainda. Clique na estrela de qualquer carta para guardá-la aqui.</div>';
+  return;
+ }
+ favorites.forEach(key=>{
+  const [type,...rest]=key.split('-');
+  const id=rest.join('-');
+  let name='',kw='';
+  if(type==='major'){const c=MAJOR.find(x=>x.id===id); name=c.name; kw=c.kw.split(',')[0];}
+  else if(type==='minor'){const suitId=id.split('-')[0]; const c=MINOR[suitId].find(x=>x.id===id); name=c.name; kw=c.kw.split(',')[0];}
+  grid.appendChild(el(`<div class="tcard" data-open="${key}">
+    <span class="fav-star active" data-fav="${key}">★</span>
+    <div class="nm">${name}</div>
+    <div class="kw">${kw}</div>
+  </div>`));
+ });
+}
+
+/* ============ SEARCH ============ */
+function buildSearchIndex(){
+ const idx=[];
+ MAJOR.forEach(c=>idx.push({key:'major-'+c.id,title:c.name,sub:'Arcano Maior · '+c.kw, text:(c.name+' '+c.kw+' '+c.sum+' '+c.desc).toLowerCase()}));
+ SUITS.forEach(s=>Object.keys(MINOR).length && MINOR[s.id].forEach(c=>idx.push({key:'minor-'+c.id,title:c.name,sub:'Arcano Menor · '+c.kw,text:(c.name+' '+c.kw+' '+c.up).toLowerCase()})));
+ SUITS.forEach(s=>idx.push({key:'suit-'+s.id,title:s.name,sub:'Naipe',text:(s.name+' '+s.rep+' '+s.area).toLowerCase()}));
+ GLOSSARY.forEach((g,i)=>idx.push({key:'gloss-'+i,title:g.t,sub:'Glossário',text:(g.t+' '+g.d).toLowerCase(),isGloss:true}));
+ return idx;
+}
+let SEARCH_INDEX=[];
+const searchInput=document.getElementById('searchInput');
+const searchResults=document.getElementById('searchResults');
+searchInput.addEventListener('input',()=>{
+ const q=searchInput.value.trim().toLowerCase();
+ if(q.length<2){searchResults.classList.remove('open');searchResults.innerHTML='';return;}
+ const matches=SEARCH_INDEX.filter(i=>i.text.includes(q)).slice(0,12);
+ if(matches.length===0){
+  searchResults.innerHTML='<div class="sr-item"><span>Nenhum resultado encontrado.</span></div>';
+ } else {
+  searchResults.innerHTML=matches.map(m=>`<div class="sr-item" data-sr="${m.key}"><b>${m.title}</b><span>${m.sub}</span></div>`).join('');
+ }
+ searchResults.classList.add('open');
+});
+searchResults.addEventListener('click',e=>{
+ const item=e.target.closest('[data-sr]');
+ if(!item)return;
+ const key=item.getAttribute('data-sr');
+ searchResults.classList.remove('open');
+ searchInput.value='';
+ if(key.startsWith('gloss-')){
+  document.getElementById('sec-glossario').scrollIntoView({behavior:'smooth'});
+ } else {
+  openModal(key);
+ }
+});
+document.addEventListener('click',e=>{
+ if(!e.target.closest('.search-wrap')) searchResults.classList.remove('open');
+});
+
+/* ============ INTRO / STORAGE ============ */
+async function initIntro(){
+ const intro=document.getElementById('intro');
+ try{
+  const seen=await window.storage.get('intro_seen');
+  if(seen && seen.value==='true'){ intro.classList.add('hidden'); }
+ }catch(e){}
+ document.getElementById('enterBtn').addEventListener('click', async ()=>{
+  intro.classList.add('hidden');
+  try{ await window.storage.set('intro_seen','true'); }catch(e){}
+ });
+}
+
+/* ============ AMBIENT: stars, dust, moon ============ */
+function buildStars(){
+ const container=document.getElementById('stars');
+ for(let i=0;i<70;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  const size=Math.random()*2+1;
+  s.style.width=size+'px';s.style.height=size+'px';
+  s.style.left=Math.random()*100+'vw';
+  s.style.top=Math.random()*100+'vh';
+  s.style.animationDelay=(Math.random()*4)+'s';
+  s.style.animationDuration=(3+Math.random()*3)+'s';
+  container.appendChild(s);
+ }
+ for(let i=0;i<18;i++){
+  const d=document.createElement('div');
+  d.className='dust';
+  d.style.left=Math.random()*100+'vw';
+  d.style.top=(100+Math.random()*20)+'vh';
+  d.style.animationDelay=(Math.random()*18)+'s';
+  d.style.animationDuration=(14+Math.random()*10)+'s';
+  container.appendChild(d);
+ }
+}
+function paintMoon(){
+ const phases=['🌑','🌒','🌓','🌔','🌕','🌖','🌗','🌘'];
+ const day=Math.floor(Date.now()/86400000)%phases.length;
+ const w=document.getElementById('moonWidget');
+ w.textContent='';
+ w.style.background='radial-gradient(circle at 35% 35%, #fdf6e3, #c9a24b 70%)';
+ w.style.boxShadow='0 0 10px rgba(232,205,133,.5)';
+ w.title='Fase da lua de hoje: '+phases[day];
+}
+
+/* ============ INIT ============ */
+renderMajorGrid();
+renderSuitGrid();
+renderCourtGrid();
+renderMinor();
+renderSymbols();
+renderSpreads();
+renderGlossary();
+SEARCH_INDEX=buildSearchIndex();
+buildStars();
+paintMoon();
+initIntro();
+loadFavorites();
+
+/* Active nav highlight on scroll */
+const navButtons=[...document.querySelectorAll('#mainNav button')];
+const sections=navButtons.map(b=>document.getElementById('sec-'+b.getAttribute('data-nav'))).filter(Boolean);
+window.addEventListener('scroll',()=>{
+ let current='home';
+ sections.forEach(sec=>{
+  if(sec.getBoundingClientRect().top < window.innerHeight*0.4) current=sec.id.replace('sec-','');
+ });
+ navButtons.forEach(b=>b.classList.toggle('active', b.getAttribute('data-nav')===current));
+},{passive:true});
+</script>
+</body>
+</html>
